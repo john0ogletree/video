@@ -40,7 +40,7 @@ The demo page also has a script API:
 
 ## What this is
 
-The demo page is `index.html`, with `page.css`, `player.js`, `player.css`, `sw.js`, `register.js` and `manifest.webmanifest`. Its page styles come from the shared stylesheet at [css.jao.life/kernel.css](https://css.jao.life/kernel.css), plus its own `page.css` under `.page-video`. The player files themselves do not use that stylesheet. A service worker keeps the page, its page stylesheet, the player files and the shared stylesheet in the browser, so the page opens with no network. There is no build step, no npm, no cookies, no tracking and no API keys.
+The demo page is `index.html`, with `player.js`, `player.css`, `sw.js`, `register.js` and `manifest.webmanifest`. Its page styles come from the shared stylesheet at [css.jao.life/kernel.css](https://css.jao.life/kernel.css), with the demo page styles (`.page-video`) as utility classes on the page elements. The player files themselves do not use that stylesheet. A service worker keeps the page, the player files and the shared stylesheet in the browser, so the page opens with no network. There is no build step, no npm, no cookies, no tracking and no API keys.
 
 The tab icon, app icons and share card are in the `media` repo, served at `media.jao.life`, at `video/favicon.svg`, `video/favicon.ico`, `video/icon-192.png`, `video/icon-512.png`, `video/apple-touch-icon.png` and `video/og.png`. The SVG tab icon follows the light or dark setting of the device; the app icons stay black on white.
 
@@ -55,11 +55,10 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the image that ot
 ## Files
 
 - `index.html` — the demo page and the usage notes.
-- `page.css` — the demo page styles (`.page-video`).
 - `player.js` — the player utility.
 - `player.css` — the player styles, self-contained under `.vp`.
 - `register.js` — registers the service worker.
-- `sw.js` — keeps the page, its page stylesheet, the player files and the shared stylesheet for offline use. The cache is named `video-v2`; change that name when the page changes in a way the old copy must not keep.
+- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v3`; change that name when the page changes in a way the old copy must not keep.
 - `manifest.webmanifest` — the name, colours and icons used when the page is added to a home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster and its captions.
 - `CNAME` — the subdomain name for GitHub Pages.
