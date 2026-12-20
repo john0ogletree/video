@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-19
 
+### 22:08 ET
+
+- Share duplicate utility classes in `css.jao.life/kernel.css`, so the demo page uses fewer class names and the shared stylesheet is smaller. The page looks the same. Bump the cache to `video-v4`.
+
 ### 21:49 ET
 
 - Go back to one global utility-first stylesheet for the demo page. Remove the local `page.css` file, put the demo page styles in `css.jao.life/kernel.css` as utility classes, and keep only `player.css` as the local stylesheet. Remove `page.css` from the service worker cache and bump the cache to `video-v3`.

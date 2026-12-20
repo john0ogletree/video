@@ -58,7 +58,7 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the image that ot
 - `player.js` — the player utility.
 - `player.css` — the player styles, self-contained under `.vp`.
 - `register.js` — registers the service worker.
-- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v3`; change that name when the page changes in a way the old copy must not keep.
+- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v4`; change that name when the page changes in a way the old copy must not keep.
 - `manifest.webmanifest` — the name, colours and icons used when the page is added to a home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster and its captions.
 - `CNAME` — the subdomain name for GitHub Pages.
