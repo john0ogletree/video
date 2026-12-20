@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-20
 
+### 05:50 ET
+
+- Add the Glass on bright preview option to the demo Preview group. It sets the Liquid glass theme, paints a bright multicolour backdrop in the player shell and player canvas, and shows the demo clip centred in a square box. The glass controls sit over the bright colour, so the frosted blur is easy to see. It adds `data-theme="glass"` to the usage snippet. Darken the glass control and button tint a little so the white icons stay easy to read on the bright backdrop. Bump the cache to `video-v17` and the demo asset queries to `?v=1.3.5`.
+
 ### 05:40 ET
 
 - Add the `glass` theme, an Apple Liquid Glass feel. It uses frosted translucent controls with `backdrop-filter`, bright borders, pill buttons, glossy shadows, rounded corners and a soft cyan glow. Add the Liquid glass button to the demo Theme group, refresh the theme docs, bump the cache to `video-v16` and bump the demo asset queries to `?v=1.3.4`.

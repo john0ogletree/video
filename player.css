@@ -117,12 +117,12 @@
   --vp-track: rgba(255, 255, 255, 0.26);
   --vp-buffer: rgba(255, 255, 255, 0.46);
   --vp-played-bg: linear-gradient(90deg, rgba(255, 255, 255, 0.95), #64d2ff);
-  --vp-controls-bg: linear-gradient(to top, rgba(120, 170, 255, 0.24), rgba(255, 255, 255, 0.08) 65%, rgba(255, 255, 255, 0.03));
+  --vp-controls-bg: linear-gradient(to top, rgba(26, 38, 66, 0.34), rgba(26, 38, 66, 0.2) 65%, rgba(255, 255, 255, 0.04));
   --vp-big-bg: rgba(255, 255, 255, 0.16);
   --vp-big-hover: rgba(255, 255, 255, 0.28);
   --vp-big-border: rgba(255, 255, 255, 0.55);
   --vp-btn-radius: 999px;
-  --vp-btn-bg: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
+  --vp-btn-bg: linear-gradient(to bottom, rgba(255, 255, 255, 0.26), rgba(30, 42, 70, 0.22));
   --vp-btn-border: 1px solid rgba(255, 255, 255, 0.34);
   --vp-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.12), 0 6px 16px rgba(0, 0, 0, 0.22);
   --vp-thumb: #ffffff;

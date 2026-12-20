@@ -23,6 +23,13 @@
     cover: { width: "100vw", height: "100vh" }
   };
 
+  // Bright backdrop for the Glass on bright preview; the frosted controls blur it.
+  const BRIGHT_BG = "radial-gradient(circle at 12% 18%, #fff2a8 0%, transparent 42%), " +
+    "radial-gradient(circle at 88% 16%, #7fd8ff 0%, transparent 46%), " +
+    "radial-gradient(circle at 14% 86%, #ff9fc7 0%, transparent 48%), " +
+    "radial-gradient(circle at 86% 84%, #ffbe73 0%, transparent 50%), " +
+    "linear-gradient(135deg, #c7f0ff, #ffe4ec 55%, #e6d4ff)";
+
   const THEMES = {
     default: "",
     classic: "classic",
@@ -100,6 +107,7 @@
 
     let overlay = false;
     let background = false;
+    let bright = false;
     let theme = "";
 
     function restoreAspect() {
@@ -129,9 +137,13 @@
       wrapper.style.removeProperty("--vp-width");
       wrapper.style.removeProperty("--vp-height");
       wrapper.classList.remove("vp-fill");
+      if (!bright) wrapper.style.removeProperty("--vp-canvas");
 
       if (background) {
         wrapper.style.removeProperty("aspect-ratio");
+      } else if (bright) {
+        wrapper.style.aspectRatio = "1 / 1";
+        wrapper.style.setProperty("--vp-canvas", BRIGHT_BG);
       } else if (coverOpen) {
         wrapper.style.setProperty("--vp-width", cssSize(width));
         wrapper.style.setProperty("--vp-height", cssSize(height));
@@ -173,14 +185,20 @@
       }
 
       // Keep the background layer rendered while removing the empty shell box.
-      if (shell) shell.style.display = background ? "contents" : "";
+      // On the bright preview, the shell shows the bright backdrop around the player.
+      if (shell) {
+        shell.style.display = background ? "contents" : "";
+        shell.style.background = bright ? BRIGHT_BG : "";
+      }
 
       const open = coverOpen || background;
       closeBtn.hidden = !open;
       closeBtn.textContent = background ? "Close background preview" : "Close full page preview";
 
       for (const button of buttons) {
-        const active = background ? button.dataset.size === "background" : button.dataset.size === key;
+        const active = bright
+          ? button.dataset.size === "glass"
+          : background ? button.dataset.size === "background" : button.dataset.size === key;
         button.setAttribute("aria-pressed", active ? "true" : "false");
       }
       for (const button of themeButtons) {
@@ -208,13 +226,26 @@
       button.addEventListener("click", () => {
         const key = button.dataset.size;
         if (key === "background") {
+          bright = false;
           background = true;
           overlay = false;
           render();
           return;
         }
+        if (key === "glass") {
+          bright = true;
+          background = false;
+          overlay = false;
+          widthInput.value = "";
+          heightInput.value = "";
+          theme = THEMES.glass;
+          if (controller.setTheme) controller.setTheme(theme);
+          render();
+          return;
+        }
         const preset = PRESETS[key];
         if (!preset) return;
+        bright = false;
         background = false;
         widthInput.value = preset.width;
         heightInput.value = preset.height;
@@ -225,6 +256,7 @@
     }
 
     function onInput() {
+      bright = false;
       background = false;
       const wasOpen = overlay;
       const key = presetKey(widthInput.value.trim(), heightInput.value.trim());
@@ -237,6 +269,7 @@
       button.addEventListener("click", () => {
         const key = button.dataset.theme;
         if (!(key in THEMES)) return;
+        if (bright && key !== "glass") bright = false;
         theme = THEMES[key];
         if (controller.setTheme) controller.setTheme(theme);
         render();
