@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-20
 
+### 06:00 ET
+
+- New icons and share card for Video. The tab icon and app icons now show the J ring around a film strip with a play triangle, in place of the phone frame. Redraw `video/favicon.svg`, `video/favicon.ico`, `video/icon-192.png`, `video/icon-512.png`, `video/apple-touch-icon.png` and `video/og.png` in the `media` repo. The share card shows the mark in a white tile next to the title. Update the icon notes in both READMEs.
+
 ### 05:50 ET
 
 - Add the Glass on bright preview option to the demo Preview group. It sets the Liquid glass theme, paints a bright multicolour backdrop in the player shell and player canvas, and shows the demo clip centred in a square box. The glass controls sit over the bright colour, so the frosted blur is easy to see. It adds `data-theme="glass"` to the usage snippet. Darken the glass control and button tint a little so the white icons stay easy to read on the bright backdrop. Bump the cache to `video-v17` and the demo asset queries to `?v=1.3.5`.

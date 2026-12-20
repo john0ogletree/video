@@ -87,7 +87,7 @@ The demo page also has a script API:
 
 The demo page is `index.html`, with `player.js`, `player.css`, `demo.js`, `sw.js`, `register.js` and `manifest.webmanifest`. Its page styles come from the shared stylesheet at [css.jao.life/kernel.css](https://css.jao.life/kernel.css), with the demo page styles (`.page-video`) as utility classes on the page elements. The player files themselves do not use that stylesheet. A service worker keeps the page, the player files and the shared stylesheet in the browser, so the page opens with no network. There is no build step, no npm, no cookies, no tracking and no API keys.
 
-The tab icon, app icons and share card are in the `media` repo, served at `media.jao.life`, at `video/favicon.svg`, `video/favicon.ico`, `video/icon-192.png`, `video/icon-512.png`, `video/apple-touch-icon.png` and `video/og.png`. The SVG tab icon follows the light or dark setting of the device; the app icons stay black on white.
+The tab icon, app icons and share card are in the `media` repo, served at `media.jao.life`, at `video/favicon.svg`, `video/favicon.ico`, `video/icon-192.png`, `video/icon-512.png`, `video/apple-touch-icon.png` and `video/og.png`. The tab icon and app icons show the J ring around a film strip with a play triangle. The SVG tab icon follows the light or dark setting of the device; the app icons stay black on white. The share card shows the mark in a white tile next to the page title.
 
 The demo clip `demo.mp4` is 6 seconds long, 960 × 540, with the captions in `demo.vtt` and the poster in `demo-poster.png`. Footer links go to `jao.life` and the privacy policy at `privacy.jao.life`.
 
