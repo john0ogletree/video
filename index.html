@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://css.jao.life 'unsafe-inline'; script-src 'self'; worker-src 'self'; manifest-src 'self'; img-src 'self' data: https://media.jao.life; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0b0d0c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f6f0" media="(prefers-color-scheme: light)">
+  <meta name="description" content="A small vanilla video player with no dependencies. Custom controls, captions, speed, picture in picture and fullscreen from one script tag and a data attribute.">
+  <title>Video — vanilla player</title>
+  <link rel="canonical" href="https://video.jao.life/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="video.jao.life">
+  <meta property="og:title" content="Video — vanilla player">
+  <meta property="og:description" content="A small vanilla video player with no dependencies. Custom controls, captions, speed, picture in picture and fullscreen from one script tag and a data attribute.">
+  <meta property="og:url" content="https://video.jao.life/">
+  <meta property="og:image" content="https://media.jao.life/video/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Video — a vanilla video player utility">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Video — vanilla player">
+  <meta name="twitter:description" content="A small vanilla video player with no dependencies. Custom controls, captions, speed, picture in picture and fullscreen from one script tag and a data attribute.">
+  <meta name="twitter:image" content="https://media.jao.life/video/og.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="https://media.jao.life/video/apple-touch-icon.png">
+  <link rel="icon" href="https://media.jao.life/video/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="https://media.jao.life/video/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="https://css.jao.life/kernel.css">
+  <link rel="stylesheet" href="./player.css">
+</head>
+<body class="page-video">
+  <main class="video-app">
+    <header class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+          <path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor" stroke="none"></path>
+        </svg>
+        <h1>Video</h1>
+      </div>
+      <span class="badge">Vanilla player</span>
+    </header>
+
+    <p class="lede">A small video player with no dependencies. Add <code>data-player</code> to a video tag and load two files. It builds its own controls, captions, speed, picture in picture and fullscreen.</p>
+
+    <section class="demo" aria-label="Demo player">
+      <div class="player-shell">
+        <video data-player poster="./demo-poster.png" preload="metadata" aria-label="Demo clip of the vanilla video player">
+          <source src="./demo.mp4" type="video/mp4">
+          <track kind="captions" src="./demo.vtt" srclang="en" label="English" default>
+          Your browser cannot play this video. <a href="./demo.mp4">Download the demo clip</a>.
+        </video>
+      </div>
+      <p class="note">A 6-second demo clip with English captions. Use the controls, or tap the picture and try the keys below.</p>
+    </section>
+
+    <section class="use" aria-labelledby="use-title">
+      <h2 id="use-title">Use it</h2>
+      <pre><code>&lt;link rel="stylesheet" href="https://video.jao.life/player.css"&gt;
+&lt;script src="https://video.jao.life/player.js" defer&gt;&lt;/script&gt;
+
+&lt;video data-player src="clip.mp4" poster="poster.jpg" playsinline&gt;
+  &lt;track kind="captions" src="captions.vtt" srclang="en" label="English" default&gt;
+&lt;/video&gt;</code></pre>
+      <p class="note">Add <code>video.jao.life</code> to your content security policy for styles and scripts. The player needs no other request and sets no cookies.</p>
+    </section>
+
+    <section class="features" aria-labelledby="features-title">
+      <h2 id="features-title">What it does</h2>
+      <ul class="list">
+        <li>Play and pause, with a big play button over the poster.</li>
+        <li>Timeline with drag to seek, a buffered bar and keyboard steps.</li>
+        <li>Current time and length, mute and a volume slider.</li>
+        <li>Captions button when the video has a captions or subtitles track.</li>
+        <li>Playback speed: 0.5×, 1×, 1.25×, 1.5× and 2×.</li>
+        <li>Picture in picture and fullscreen, when the browser has them.</li>
+        <li>Script API: <code>VideoPlayer.attach(video)</code>, <code>VideoPlayer.scan()</code> and <code>VideoPlayer.detach(video)</code> for videos added later.</li>
+      </ul>
+    </section>
+
+    <section class="keys" aria-labelledby="keys-title">
+      <h2 id="keys-title">Keyboard</h2>
+      <ul class="key-list">
+        <li><kbd>Space</kbd> or <kbd>K</kbd> play or pause</li>
+        <li><kbd>←</kbd> <kbd>→</kbd> back or forward 5 seconds</li>
+        <li><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> back or forward 10 seconds</li>
+        <li><kbd>↑</kbd> <kbd>↓</kbd> volume up or down</li>
+        <li><kbd>M</kbd> mute or unmute</li>
+        <li><kbd>F</kbd> fullscreen</li>
+        <li><kbd>C</kbd> captions on, next track, or off</li>
+        <li><kbd>P</kbd> picture in picture</li>
+        <li><kbd>0</kbd>–<kbd>9</kbd> jump to 0%–90% of the video</li>
+      </ul>
+    </section>
+
+    <noscript><p class="note">JavaScript is off. The video plays with the browser's own controls.</p></noscript>
+  </main>
+
+  <footer class="privacy-foot"><a href="https://jao.life/">jao.life</a> · <a href="https://privacy.jao.life/">Privacy policy</a></footer>
+
+  <script src="./player.js" defer></script>
+  <script src="./register.js" defer></script>
+</body>
+</html>

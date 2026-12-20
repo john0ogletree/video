@@ -1,0 +1,13 @@
+# Changelog
+
+Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
+
+## 2026-12-19
+
+### 20:15 ET
+
+- Publish the vanilla video player utility at video.jao.life: `player.js` adds custom controls to any `video[data-player]` tag, and `player.css` holds the self-contained styles under `.vp`.
+- Add play and pause, a big center play button, a timeline with drag and keyboard seek, time and length, mute and volume, captions, playback speed, picture in picture and fullscreen, plus keyboard shortcuts and a small script API.
+- Add the demo page with a 6-second clip, its captions and poster, the usage notes and the keyboard list.
+- Add the web manifest, service worker (`video-v1`), `CNAME`, README and this changelog.
+- Load the tab icon, app icons and share card from `media.jao.life/video/`.

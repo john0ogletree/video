@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.500
+Vanilla Video Player: a small player with no dependencies.
+
+00:00:02.500 --> 00:00:05.000
+Play, seek, change the volume, captions, speed, picture in picture and fullscreen.
+
+00:00:05.000 --> 00:00:07.000
+Add data-player to a video tag and load player.js.

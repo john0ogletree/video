@@ -1,0 +1,66 @@
+# video.jao.life
+
+A small vanilla video player utility at [video.jao.life](https://video.jao.life). It adds custom controls to a `<video>` tag with no dependencies and no build step.
+
+## Use it
+
+Add the stylesheet and the script to a page, then put `data-player` on any video:
+
+```html
+<link rel="stylesheet" href="https://video.jao.life/player.css">
+<script src="https://video.jao.life/player.js" defer></script>
+
+<video data-player src="clip.mp4" poster="poster.jpg" playsinline>
+  <track kind="captions" src="captions.vtt" srclang="en" label="English" default>
+</video>
+```
+
+Allow `video.jao.life` in the page's content security policy for styles and scripts. The player makes no other request and sets no cookies.
+
+## What it does
+
+The script finds every `video[data-player]` on the page, wraps it, and builds the controls. It turns off the browser controls and shows its own:
+
+- Play and pause, with a big play button over the poster. Tap the picture to play or pause.
+- A timeline with click or drag to seek, a buffered bar and a keyboard step.
+- Current time and length, mute and a volume slider.
+- A captions button when the video has a `captions` or `subtitles` track. It cycles off, then each track.
+- Playback speed: 0.5×, 1×, 1.25×, 1.5× and 2×.
+- Picture in picture and fullscreen, when the browser has them.
+- Keyboard shortcuts when the player has focus: Space or K to play or pause, arrow left and right to seek 5 seconds, Shift with the arrows for 10 seconds, up and down for volume, M for mute, F for fullscreen, C for captions, P for picture in picture, and 0 to 9 to jump to 0% to 90% of the clip.
+- An aspect ratio that follows the video once its size is known, so the layout does not jump.
+
+The styles in `player.css` are self-contained under `.vp` and do not need the shared stylesheet. They use the `.vp-*` class names, a 12 px text floor, fluid sizes and no `clamp()`. On small players the volume slider hides, and on very small players the time hides too, so the controls stay on one row.
+
+The demo page also has a script API:
+
+- `VideoPlayer.attach(video)` adds the player to one video now.
+- `VideoPlayer.scan(root)` finds and attaches every `video[data-player]` under `root`, or the whole page by default.
+- `VideoPlayer.detach(video)` removes the controls and puts the video back as it was.
+
+## What this is
+
+The demo page is `index.html`, with `player.js`, `player.css`, `sw.js`, `register.js` and `manifest.webmanifest`. Its page styles come from the shared stylesheet at [css.jao.life/kernel.css](https://css.jao.life/kernel.css) under `.page-video`. The player files themselves do not use that stylesheet. A service worker keeps the page, the player files and the shared stylesheet in the browser, so the page opens with no network. There is no build step, no npm, no cookies, no tracking and no API keys.
+
+The tab icon, app icons and share card are in the `media` repo, served at `media.jao.life`, at `video/favicon.svg`, `video/favicon.ico`, `video/icon-192.png`, `video/icon-512.png`, `video/apple-touch-icon.png` and `video/og.png`. The SVG tab icon follows the light or dark setting of the device; the app icons stay black on white.
+
+The demo clip `demo.mp4` is 6 seconds long, 960 × 540, with the captions in `demo.vtt` and the poster in `demo-poster.png`. Footer links go to `jao.life` and the privacy policy at `privacy.jao.life`.
+
+## Share card
+
+<img src="https://media.jao.life/video/og.png" width="520" alt="The share card for the page">
+
+This is `video/og.png` in the `media` repo, 1200 × 630. It is the image that other sites show when a link to video.jao.life is shared.
+
+## Files
+
+- `index.html` — the demo page and the usage notes.
+- `player.js` — the player utility.
+- `player.css` — the player styles, self-contained under `.vp`.
+- `register.js` — registers the service worker.
+- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v1`; change that name when the page changes in a way the old copy must not keep.
+- `manifest.webmanifest` — the name, colours and icons used when the page is added to a home screen.
+- `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster and its captions.
+- `CNAME` — the subdomain name for GitHub Pages.
+
+The sites have no build step and no npm.
