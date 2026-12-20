@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-19
 
+### 23:48 ET
+
+- Use colon responsive class names on the demo page, such as `max-w-480:grid-template-columns-1fr`. The page looks the same. Bump the cache to `video-v6`.
+
 ### 23:05 ET
 
 - Share more duplicate utility classes in `css.jao.life/kernel.css`, so the demo page uses fewer class names and the shared stylesheet is smaller. The page looks the same. Bump the cache to `video-v5`.
