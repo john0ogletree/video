@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-20
 
+### 02:50 ET
+
+- Make the service worker fetch page files with `cache: "no-cache"`, and add a `?v=1.2.0` query to the demo page player files. A browser with a cached old `demo.js` or `player.css` now loads the new theme files, and the service worker cache keeps the new copies. Bump the cache to `video-v11`.
+
 ### 02:40 ET
 
 - Add three themes from `data-theme`: `classic`, `neon` and `paper`. Move the player colors into CSS variables so each theme can change colors, corners and button shapes. Add a Theme group to the demo page that previews each skin and adds `data-theme` to the usage snippet. Add `setTheme` to the script API, update the README, and bump the cache to `video-v10`.

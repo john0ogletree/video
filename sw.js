@@ -1,14 +1,17 @@
 // Keeps the Video page, its player files and its shared stylesheet so it opens
 // with no network. The demo clip follows the same rule.
 
-const CACHE = "video-v10";
+const CACHE = "video-v11";
 const CSS = "https://css.jao.life/kernel.css";
 const FILES = ["./", "./index.html", "./player.js", "./player.css", "./demo.js", "./register.js", "./manifest.webmanifest", "./demo.vtt", "./demo-poster.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(FILES);
+    const responses = await Promise.all(FILES.map((file) => fetch(new Request(file, { cache: "no-cache" }))));
+    const bad = responses.findIndex((response) => !response.ok);
+    if (bad !== -1) throw new Error("Could not cache " + FILES[bad]);
+    for (let i = 0; i < FILES.length; i++) await cache.put(FILES[i], responses[i]);
     try {
       const style = await fetch(CSS, { mode: "no-cors", cache: "no-cache" });
       if (style.ok || style.type === "opaque") await cache.put(CSS, style);
@@ -72,7 +75,7 @@ async function style(request) {
 async function asset(request) {
   const cache = await caches.open(CACHE);
   try {
-    const fresh = await fetch(request);
+    const fresh = await fetch(request, { cache: "no-cache" });
     if (fresh.ok || fresh.status === 206) {
       if (fresh.status === 200) await cache.put(request, fresh.clone());
       return fresh;
