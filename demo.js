@@ -14,6 +14,13 @@
     cover: { width: "100vw", height: "100vh" }
   };
 
+  const THEMES = {
+    default: "",
+    classic: "classic",
+    neon: "neon",
+    paper: "paper"
+  };
+
   function cssSize(value) {
     return /^\d+(?:\.\d+)?$/.test(value) ? value + "px" : value;
   }
@@ -38,10 +45,11 @@
     return "";
   }
 
-  function snippetFor(width, height, fullPage) {
+  function snippetFor(width, height, fullPage, theme) {
     let attrs = "";
     if (width) attrs += ' data-width="' + width + '"';
     if (height) attrs += ' data-height="' + height + '"';
+    if (theme) attrs += ' data-theme="' + theme + '"';
     if (fullPage) {
       return BASE + '<video data-player' + attrs + ' src="clip.mp4" muted loop autoplay playsinline></video>';
     }
@@ -57,7 +65,8 @@
     const widthInput = document.getElementById("preview-width");
     const heightInput = document.getElementById("preview-height");
     const buttons = Array.from(document.querySelectorAll("[data-size]"));
-    if (!video || !code || !closeBtn || !widthInput || !heightInput || !buttons.length) return;
+    const themeButtons = Array.from(document.querySelectorAll("button[data-theme]"));
+    if (!video || !code || !closeBtn || !widthInput || !heightInput || !buttons.length || !themeButtons.length) return;
 
     const controller = video.__vp || (window.VideoPlayer && window.VideoPlayer.attach(video));
     if (!controller || !controller.el) return;
@@ -71,6 +80,7 @@
     closeBtn.style.zIndex = "41";
 
     let overlay = false;
+    let theme = "";
 
     function restoreAspect() {
       if (video.videoWidth > 0 && video.videoHeight > 0) {
@@ -133,7 +143,10 @@
       for (const button of buttons) {
         button.setAttribute("aria-pressed", button.dataset.size === key ? "true" : "false");
       }
-      code.textContent = snippetFor(width, height, fullPage);
+      for (const button of themeButtons) {
+        button.setAttribute("aria-pressed", button.dataset.theme === (theme || "default") ? "true" : "false");
+      }
+      code.textContent = snippetFor(width, height, fullPage, theme);
     }
 
     function closeCover() {
@@ -163,6 +176,16 @@
       overlay = key === "cover";
       render();
       if (overlay && !wasOpen) closeBtn.focus();
+    }
+
+    for (const button of themeButtons) {
+      button.addEventListener("click", () => {
+        const key = button.dataset.theme;
+        if (!(key in THEMES)) return;
+        theme = THEMES[key];
+        if (controller.setTheme) controller.setTheme(theme);
+        render();
+      });
     }
 
     widthInput.addEventListener("input", onInput);

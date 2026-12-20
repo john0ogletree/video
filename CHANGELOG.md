@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-20
 
+### 02:40 ET
+
+- Add three themes from `data-theme`: `classic`, `neon` and `paper`. Move the player colors into CSS variables so each theme can change colors, corners and button shapes. Add a Theme group to the demo page that previews each skin and adds `data-theme` to the usage snippet. Add `setTheme` to the script API, update the README, and bump the cache to `video-v10`.
+
 ### 00:55 ET
 
 - Add Width and Height inputs to the demo Preview group. Type any number or CSS length, such as `320`, `60vw` or `100vh`, to preview that size and add the matching `data-width` and `data-height` attributes to the usage snippet. The preset buttons fill the inputs, and typing `100vw` and `100vh` opens the full screen cover preview. Update the README and bump the cache to `video-v9`.

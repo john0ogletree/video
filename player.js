@@ -16,6 +16,17 @@
   };
 
   const SPEEDS = [0.5, 1, 1.25, 1.5, 2];
+  const THEMES = ["classic", "neon", "paper"];
+
+  function readTheme(video) {
+    const raw = (video.getAttribute("data-theme") || "").trim().toLowerCase();
+    return THEMES.indexOf(raw) !== -1 ? raw : "";
+  }
+
+  function applyTheme(wrapper, name) {
+    if (name) wrapper.setAttribute("data-vp-theme", name);
+    else wrapper.removeAttribute("data-vp-theme");
+  }
 
   function formatTime(seconds) {
     if (!isFinite(seconds) || seconds < 0) seconds = 0;
@@ -66,6 +77,8 @@
 
     const wrapper = document.createElement("div");
     wrapper.className = "vp";
+    let theme = readTheme(video);
+    applyTheme(wrapper, theme);
     wrapper.tabIndex = 0;
     wrapper.setAttribute("role", "region");
     wrapper.setAttribute("aria-label", video.getAttribute("aria-label") || "Video player");
@@ -538,7 +551,13 @@
       pause: () => video.pause(),
       togglePlay,
       seek: seekTo,
-      sync: syncAll
+      sync: syncAll,
+      setTheme: (name) => {
+        const raw = String(name == null ? "" : name).trim().toLowerCase();
+        theme = THEMES.indexOf(raw) !== -1 ? raw : "";
+        applyTheme(wrapper, theme);
+        return theme || "default";
+      }
     };
     video.__vp = controller;
 
@@ -556,7 +575,7 @@
     if (video && video.__vp) video.__vp.destroy();
   }
 
-  const api = { attach, scan, detach, version: "1.1.0" };
+  const api = { attach, scan, detach, version: "1.2.0" };
   window.VideoPlayer = api;
 
   if (document.readyState === "loading") {

@@ -31,6 +31,20 @@ Without a width or height, the player fills its container width and keeps the vi
 
 The demo page has a Preview group under the demo player: Default, 240 × 150 and Full page cover, plus Width and Height inputs. Pick an option or type any width and height, such as `320`, `60vw` or `100vh`, to preview that size and add the matching `data-width` and `data-height` attributes to the usage snippet. A plain number is pixels. Full page cover fills the screen until you close the preview. The demo preview keeps a width that is wider than the page inside the demo shell.
 
+## Themes
+
+Set `data-theme` on the video to change the look:
+
+```html
+<video data-player data-theme="neon" src="clip.mp4" poster="poster.jpg" playsinline></video>
+```
+
+- `classic` — square corners and black and white controls.
+- `neon` — cyan and violet colors with pill buttons and rounded corners.
+- `paper` — cream controls with dark text and an amber accent.
+
+Without `data-theme`, the player uses the default green glass look. The demo page has a Theme group under the player; each choice previews the skin and adds the matching `data-theme` attribute to the usage snippet.
+
 ## What it does
 
 The script finds every `video[data-player]` on the page, wraps it, and builds the controls. It turns off the browser controls and shows its own:
@@ -42,6 +56,7 @@ The script finds every `video[data-player]` on the page, wraps it, and builds th
 - Playback speed: 0.5×, 1×, 1.25×, 1.5× and 2×.
 - Picture in picture and fullscreen, when the browser has them.
 - Keyboard shortcuts when the player has focus: Space or K to play or pause, arrow left and right to seek 5 seconds, Shift with the arrows for 10 seconds, up and down for volume, M for mute, F for fullscreen, C for captions, P for picture in picture, and 0 to 9 to jump to 0% to 90% of the clip.
+- Themes from `data-theme`: `classic`, `neon` and `paper`.
 - An aspect ratio that follows the video once its size is known, so the layout does not jump. A set `data-height` keeps the box size instead, and the picture fills it with `object-fit: cover`.
 
 The styles in `player.css` are self-contained under `.vp` and do not need the shared stylesheet. They use the `.vp-*` class names, a 12 px text floor, fluid sizes and no `clamp()`. On small players the volume slider hides, and on very small players the time hides too, so the controls stay on one row.
@@ -51,6 +66,7 @@ The demo page also has a script API:
 - `VideoPlayer.attach(video)` adds the player to one video now.
 - `VideoPlayer.scan(root)` finds and attaches every `video[data-player]` under `root`, or the whole page by default.
 - `VideoPlayer.detach(video)` removes the controls and puts the video back as it was.
+- `VideoPlayer.attach(video).setTheme(name)` changes a player's theme after attach, with `classic`, `neon`, `paper` or `default`.
 
 ## What this is
 
@@ -71,9 +87,9 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the image that ot
 - `index.html` — the demo page and the usage notes.
 - `player.js` — the player utility.
 - `player.css` — the player styles, self-contained under `.vp`.
-- `demo.js` — the preview options and Width and Height inputs on the demo page: they resize the demo player and update the usage snippet.
+- `demo.js` — the preview options, Theme buttons and Width and Height inputs on the demo page: they change the demo player and update the usage snippet.
 - `register.js` — registers the service worker.
-- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v9`; change that name when the page changes in a way the old copy must not keep.
+- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v10`; change that name when the page changes in a way the old copy must not keep.
 - `manifest.webmanifest` — the name, colours and icons used when the page is added to a home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster and its captions.
 - `CNAME` — the subdomain name for GitHub Pages.
