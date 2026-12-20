@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-19
 
+### 20:47 ET
+
+- Move the demo page styles (`.page-video`) into a local `page.css` file loaded after `kernel.css`. Allow the page's own stylesheet in the content security policy and keep it in the service worker cache. Bump the cache to `video-v2`. The page looks the same.
+
 ### 20:15 ET
 
 - Publish the vanilla video player utility at video.jao.life: `player.js` adds custom controls to any `video[data-player]` tag, and `player.css` holds the self-contained styles under `.vp`.
