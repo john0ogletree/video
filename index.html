@@ -60,6 +60,16 @@
         <button type="button" class="inline-flex items-center justify-center min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 aria-pressed-true-border-color-accent aria-pressed-true-bg-surface-2 aria-pressed-true-color-accent active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1" data-size="box" aria-pressed="false">240 × 150</button>
         <button type="button" class="inline-flex items-center justify-center min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 aria-pressed-true-border-color-accent aria-pressed-true-bg-surface-2 aria-pressed-true-color-accent active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1" data-size="cover" aria-pressed="false">Full page cover</button>
       </div>
+      <div class="preview-fields flex flex-wrap items-center gap-8px-16px m-calc-8px-3vw-0-0">
+        <div class="flex items-center gap-8px">
+          <label for="preview-width" class="color-muted-12 text-13px weight-650-9">Width</label>
+          <input id="preview-width" type="text" size="8" placeholder="auto" autocomplete="off" spellcheck="false" class="p-10px-14px border-1 rounded-8px bg-surface-2 text-text font-inherit text-16px-2 min-h-44px placeholder-color-muted placeholder-opacity-0-82 focus-visible-outline-3 focus-visible-outline-offset-1">
+        </div>
+        <div class="flex items-center gap-8px">
+          <label for="preview-height" class="color-muted-12 text-13px weight-650-9">Height</label>
+          <input id="preview-height" type="text" size="8" placeholder="auto" autocomplete="off" spellcheck="false" class="p-10px-14px border-1 rounded-8px bg-surface-2 text-text font-inherit text-16px-2 min-h-44px placeholder-color-muted placeholder-opacity-0-82 focus-visible-outline-3 focus-visible-outline-offset-1">
+        </div>
+      </div>
       <p class="note m-calc-8px-3vw-0-0 color-muted-12 text-max-12px-calc-10-5px-25vw leading-7">A 6-second demo clip with English captions. Use the controls, or tap the picture and try the keys below.</p>
     </section>
 
@@ -71,7 +81,7 @@
 &lt;video data-player src="clip.mp4" poster="poster.jpg" playsinline&gt;
   &lt;track kind="captions" src="captions.vtt" srclang="en" label="English" default&gt;
 &lt;/video&gt;</code></pre>
-      <p class="note m-calc-8px-3vw-0-0 color-muted-12 text-max-12px-calc-10-5px-25vw leading-7">Add <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">video.jao.life</code> to your content security policy for styles and scripts. Pick a Preview option to see the size and copy the matching snippet. <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-width</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-height</code> take CSS lengths such as <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">100vw</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">100vh</code> for a full page cover. A set height fills the box and crops the picture. The player needs no other request and sets no cookies.</p>
+      <p class="note m-calc-8px-3vw-0-0 color-muted-12 text-max-12px-calc-10-5px-25vw leading-7">Add <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">video.jao.life</code> to your content security policy for styles and scripts. Pick a Preview option or type a width and height to see the size and copy the matching snippet. <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-width</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-height</code> take CSS lengths such as <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">100vw</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">100vh</code> for a full page cover. A set height fills the box and crops the picture. The player needs no other request and sets no cookies.</p>
     </section>
 
     <section class="features mt-calc-20px-1vw" aria-labelledby="features-title">

@@ -29,7 +29,7 @@ When you set a height, the player keeps that box and the picture fills it with `
 
 Without a width or height, the player fills its container width and keeps the video aspect ratio.
 
-The demo page has a Preview group under the demo player: Default, 240 × 150 and Full page cover. Each choice previews the size and adds the matching `data-width` and `data-height` attributes to the usage snippet. Full page cover fills the screen until you close the preview.
+The demo page has a Preview group under the demo player: Default, 240 × 150 and Full page cover, plus Width and Height inputs. Pick an option or type any width and height, such as `320`, `60vw` or `100vh`, to preview that size and add the matching `data-width` and `data-height` attributes to the usage snippet. A plain number is pixels. Full page cover fills the screen until you close the preview. The demo preview keeps a width that is wider than the page inside the demo shell.
 
 ## What it does
 
@@ -71,9 +71,9 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the image that ot
 - `index.html` — the demo page and the usage notes.
 - `player.js` — the player utility.
 - `player.css` — the player styles, self-contained under `.vp`.
-- `demo.js` — the preview options on the demo page: they resize the demo player and update the usage snippet.
+- `demo.js` — the preview options and Width and Height inputs on the demo page: they resize the demo player and update the usage snippet.
 - `register.js` — registers the service worker.
-- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v8`; change that name when the page changes in a way the old copy must not keep.
+- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v9`; change that name when the page changes in a way the old copy must not keep.
 - `manifest.webmanifest` — the name, colours and icons used when the page is added to a home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster and its captions.
 - `CNAME` — the subdomain name for GitHub Pages.
