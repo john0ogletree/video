@@ -1,6 +1,7 @@
 // Demo page preview options. Each preset, or a typed width and height, resizes
 // the demo player. Background video makes it a page background. Each choice
-// updates the usage snippet.
+// updates the usage snippet. The copy button copies the full snippet, embedded
+// CSS included.
 
 (() => {
   "use strict";
@@ -75,12 +76,14 @@
     const video = document.querySelector(".demo video[data-player]");
     const code = document.getElementById("use-snippet");
     const closeBtn = document.getElementById("cover-close");
+    const copyBtn = document.getElementById("copy-snippet");
+    const copyStatus = document.getElementById("copy-status");
     const widthInput = document.getElementById("preview-width");
     const heightInput = document.getElementById("preview-height");
     const buttons = Array.from(document.querySelectorAll("[data-size]"));
     const themeButtons = Array.from(document.querySelectorAll("button[data-theme]"));
     const shell = video ? video.closest(".player-shell") : null;
-    if (!video || !code || !closeBtn || !widthInput || !heightInput || !buttons.length || !themeButtons.length) return;
+    if (!video || !code || !closeBtn || !copyBtn || !copyStatus || !widthInput || !heightInput || !buttons.length || !themeButtons.length) return;
 
     const controller = video.__vp || (window.VideoPlayer && window.VideoPlayer.attach(video));
     if (!controller || !controller.el) return;
@@ -245,6 +248,44 @@
     closeBtn.addEventListener("click", closePreview);
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closePreview();
+    });
+
+    let copyTimer = 0;
+
+    function legacyCopy() {
+      const selection = window.getSelection();
+      if (!selection) return false;
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (error) {}
+      selection.removeAllRanges();
+      return ok;
+    }
+
+    function copyDone(ok) {
+      clearTimeout(copyTimer);
+      copyBtn.textContent = ok ? "Copied" : "Could not copy";
+      copyStatus.textContent = ok ? "Snippet copied" : "Could not copy. Select the snippet and copy it.";
+      copyTimer = setTimeout(() => {
+        copyBtn.textContent = "Copy snippet";
+        copyStatus.textContent = "";
+      }, 2000);
+    }
+
+    copyBtn.addEventListener("click", () => {
+      const text = code.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => copyDone(true))
+          .catch(() => copyDone(legacyCopy()));
+      } else {
+        copyDone(legacyCopy());
+      }
     });
 
     render();

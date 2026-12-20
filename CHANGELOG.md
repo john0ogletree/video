@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-20
 
+### 05:05 ET
+
+- Add a Copy snippet button beside the usage snippet. One tap copies the full snippet, embedded CSS included, and the button says "Copied" for two seconds. A screen reader status text reports the copy, and a fallback copy method runs when the clipboard API is not available. Update the README and bump the cache to `video-v14`.
+
 ### 05:00 ET
 
 - Embed `player.css` in the demo usage snippet. The demo page reads the stylesheet and puts it in a `<style>` tag, so a visitor can paste the snippet into a page and go without a stylesheet link. Keep the `<link>` form when the read fails, cap the snippet height with a scroll, update the README, and bump the cache to `video-v13`.

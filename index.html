@@ -29,7 +29,7 @@
   <link rel="icon" href="https://media.jao.life/video/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="https://media.jao.life/video/favicon.svg" sizes="any">
   <link rel="stylesheet" href="https://css.jao.life/kernel.css">
-  <link rel="stylesheet" href="./player.css?v=1.3.1">
+  <link rel="stylesheet" href="./player.css?v=1.3.2">
 </head>
 <body class="page-video m-0 min-h-100vh min-h-1 p-max-12px-env-safe-area-inset-top-m-3b90 bg-radial-gradient-70pct-34pct-at-50p-fd4f text-text font-sans font-smooth-1 motion-off-video">
   <main class="video-app w-full max-w-820px m-3 wrap-1">
@@ -82,14 +82,18 @@
     </section>
 
     <section class="use mt-calc-20px-1vw" aria-labelledby="use-title">
-      <h2 id="use-title" class="m-0-0-calc-8px-3vw text-max-15px-calc-13px-35vw font-bold tracking-01em">Use it</h2>
+      <div class="flex items-center justify-space-between gap-8px m-0-0-calc-8px-3vw">
+        <h2 id="use-title" class="m-0 text-max-15px-calc-13px-35vw font-bold tracking-01em">Use it</h2>
+        <button type="button" id="copy-snippet" class="inline-flex items-center justify-center flex-none min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1">Copy snippet</button>
+      </div>
+      <span id="copy-status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0"></span>
       <pre style="max-height: 60vh; overflow-y: auto" class="m-0 p-calc-11px-5vw-calc-12px-5vw border-1 rounded-5 bg-surface-2 text-text overflow-x-auto text-max-12px-calc-10-5px-25vw leading-9"><code id="use-snippet" class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em">&lt;link rel="stylesheet" href="https://video.jao.life/player.css"&gt;
 &lt;script src="https://video.jao.life/player.js" defer&gt;&lt;/script&gt;
 
 &lt;video data-player src="clip.mp4" poster="poster.jpg" playsinline&gt;
   &lt;track kind="captions" src="captions.vtt" srclang="en" label="English" default&gt;
 &lt;/video&gt;</code></pre>
-      <p class="note m-calc-8px-3vw-0-0 color-muted-12 text-max-12px-calc-10-5px-25vw leading-7">Add <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">video.jao.life</code> to your content security policy for styles and scripts. Pick a Preview option, type a width and height, or pick a Theme to see the change and copy the matching snippet. The snippet embeds the player CSS in a <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">style</code> tag, so one paste works without a stylesheet link; a page that embeds it needs <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">style-src 'unsafe-inline'</code> in its content security policy. You can also link <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">player.css</code> instead. <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-width</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-height</code> take CSS lengths such as <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">100vw</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">100vh</code> for a full page cover. A set height fills the box and crops the picture. <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-background</code> makes the video a full page background behind the page content, looping muted with no controls. The player needs no other request and sets no cookies.</p>
+      <p class="note m-calc-8px-3vw-0-0 color-muted-12 text-max-12px-calc-10-5px-25vw leading-7">Add <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">video.jao.life</code> to your content security policy for styles and scripts. Pick a Preview option, type a width and height, or pick a Theme to see the change and copy the matching snippet, or tap Copy snippet to copy all of it. The snippet embeds the player CSS in a <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">style</code> tag, so one paste works without a stylesheet link; a page that embeds it needs <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">style-src 'unsafe-inline'</code> in its content security policy. You can also link <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">player.css</code> instead. <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-width</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-height</code> take CSS lengths such as <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">100vw</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">100vh</code> for a full page cover. A set height fills the box and crops the picture. <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-background</code> makes the video a full page background behind the page content, looping muted with no controls. The player needs no other request and sets no cookies.</p>
     </section>
 
     <section class="features mt-calc-20px-1vw" aria-labelledby="features-title">
@@ -130,8 +134,8 @@
 
   <footer class="privacy-foot mt-calc-22px-1vw color-muted-12 text-max-12px-calc-11px-2vw text-center"><a href="https://jao.life/" class="inline-flex items-center justify-center min-h-44px p-0-8px rounded-8px text-muted underline underline-offset-2em hover-color-text focus-visible-outline-3 focus-visible-outline-offset-1">jao.life</a> · <a href="https://privacy.jao.life/" class="inline-flex items-center justify-center min-h-44px p-0-8px rounded-8px text-muted underline underline-offset-2em hover-color-text focus-visible-outline-3 focus-visible-outline-offset-1">Privacy policy</a></footer>
 
-  <script src="./player.js?v=1.3.1" defer></script>
-  <script src="./demo.js?v=1.3.1" defer></script>
+  <script src="./player.js?v=1.3.2" defer></script>
+  <script src="./demo.js?v=1.3.2" defer></script>
   <script src="./register.js" defer></script>
 </body>
 </html>
