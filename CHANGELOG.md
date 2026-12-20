@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-20
 
+### 00:46 ET
+
+- Add preview options under the demo player: Default, 240 × 150 and Full page cover. Each choice resizes the preview and adds the matching `data-width` and `data-height` attributes to the usage snippet. Full page cover opens a full screen preview with a close button and an Escape key shortcut. Add `demo.js`, update the README, and bump the cache to `video-v8`.
+
 ### 00:31 ET
 
 - Let the video tag set the player size with `data-width` and `data-height`, or the plain `width` and `height` attributes. Values are CSS lengths such as `100vw` and `100vh`, or plain numbers in pixels. A set height keeps the box and fills it with `object-fit: cover`, so the video works as a full page cover. Update the demo page and README, and bump the cache to `video-v7`.

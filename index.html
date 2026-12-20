@@ -54,21 +54,24 @@
           Your browser cannot play this video. <a href="./demo.mp4" class="focus-visible-outline-3 focus-visible-outline-offset-1">Download the demo clip</a>.
         </video>
       </div>
+      <div class="preview-options flex flex-wrap items-center gap-8px m-calc-8px-3vw-0-0" role="group" aria-labelledby="preview-label">
+        <span id="preview-label" class="color-muted-12 text-13px weight-650-9">Preview</span>
+        <button type="button" class="inline-flex items-center justify-center min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 aria-pressed-true-border-color-accent aria-pressed-true-bg-surface-2 aria-pressed-true-color-accent active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1" data-size="default" aria-pressed="true">Default</button>
+        <button type="button" class="inline-flex items-center justify-center min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 aria-pressed-true-border-color-accent aria-pressed-true-bg-surface-2 aria-pressed-true-color-accent active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1" data-size="box" aria-pressed="false">240 × 150</button>
+        <button type="button" class="inline-flex items-center justify-center min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 aria-pressed-true-border-color-accent aria-pressed-true-bg-surface-2 aria-pressed-true-color-accent active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1" data-size="cover" aria-pressed="false">Full page cover</button>
+      </div>
       <p class="note m-calc-8px-3vw-0-0 color-muted-12 text-max-12px-calc-10-5px-25vw leading-7">A 6-second demo clip with English captions. Use the controls, or tap the picture and try the keys below.</p>
     </section>
 
     <section class="use mt-calc-20px-1vw" aria-labelledby="use-title">
       <h2 id="use-title" class="m-0-0-calc-8px-3vw text-max-15px-calc-13px-35vw font-bold tracking-01em">Use it</h2>
-      <pre class="m-0 p-calc-11px-5vw-calc-12px-5vw border-1 rounded-5 bg-surface-2 text-text overflow-x-auto text-max-12px-calc-10-5px-25vw leading-9"><code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em">&lt;link rel="stylesheet" href="https://video.jao.life/player.css"&gt;
+      <pre class="m-0 p-calc-11px-5vw-calc-12px-5vw border-1 rounded-5 bg-surface-2 text-text overflow-x-auto text-max-12px-calc-10-5px-25vw leading-9"><code id="use-snippet" class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em">&lt;link rel="stylesheet" href="https://video.jao.life/player.css"&gt;
 &lt;script src="https://video.jao.life/player.js" defer&gt;&lt;/script&gt;
 
 &lt;video data-player src="clip.mp4" poster="poster.jpg" playsinline&gt;
   &lt;track kind="captions" src="captions.vtt" srclang="en" label="English" default&gt;
-&lt;/video&gt;
-
-&lt;!-- Full page cover --&gt;
-&lt;video data-player data-width="100vw" data-height="100vh" src="clip.mp4" muted loop autoplay playsinline&gt;&lt;/video&gt;</code></pre>
-      <p class="note m-calc-8px-3vw-0-0 color-muted-12 text-max-12px-calc-10-5px-25vw leading-7">Add <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">video.jao.life</code> to your content security policy for styles and scripts. Set <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-width</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-height</code> to size the player, such as <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">100vw</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">100vh</code> for a full page cover. A set height fills the box and crops the picture. The player needs no other request and sets no cookies.</p>
+&lt;/video&gt;</code></pre>
+      <p class="note m-calc-8px-3vw-0-0 color-muted-12 text-max-12px-calc-10-5px-25vw leading-7">Add <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">video.jao.life</code> to your content security policy for styles and scripts. Pick a Preview option to see the size and copy the matching snippet. <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-width</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-height</code> take CSS lengths such as <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">100vw</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">100vh</code> for a full page cover. A set height fills the box and crops the picture. The player needs no other request and sets no cookies.</p>
     </section>
 
     <section class="features mt-calc-20px-1vw" aria-labelledby="features-title">
@@ -103,9 +106,12 @@
     <noscript><p class="note m-calc-8px-3vw-0-0 color-muted-12 text-max-12px-calc-10-5px-25vw leading-7">JavaScript is off. The video plays with the browser's own controls.</p></noscript>
   </main>
 
+  <button type="button" id="cover-close" class="inline-flex items-center justify-center min-h-44px p-10px-14px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent focus-visible-outline-3 focus-visible-outline-offset-1 hidden-display-none" hidden>Close full page preview</button>
+
   <footer class="privacy-foot mt-calc-22px-1vw color-muted-12 text-max-12px-calc-11px-2vw text-center"><a href="https://jao.life/" class="inline-flex items-center justify-center min-h-44px p-0-8px rounded-8px text-muted underline underline-offset-2em hover-color-text focus-visible-outline-3 focus-visible-outline-offset-1">jao.life</a> · <a href="https://privacy.jao.life/" class="inline-flex items-center justify-center min-h-44px p-0-8px rounded-8px text-muted underline underline-offset-2em hover-color-text focus-visible-outline-3 focus-visible-outline-offset-1">Privacy policy</a></footer>
 
   <script src="./player.js" defer></script>
+  <script src="./demo.js" defer></script>
   <script src="./register.js" defer></script>
 </body>
 </html>
