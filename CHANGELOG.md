@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-20
 
+### 05:00 ET
+
+- Embed `player.css` in the demo usage snippet. The demo page reads the stylesheet and puts it in a `<style>` tag, so a visitor can paste the snippet into a page and go without a stylesheet link. Keep the `<link>` form when the read fails, cap the snippet height with a scroll, update the README, and bump the cache to `video-v13`.
+
 ### 03:00 ET
 
 - Add background video mode with `data-background`. The player becomes a fixed full page layer behind the page content, fills the screen with `object-fit: cover`, loops muted with no controls, and holds on the poster when the device asks for reduced motion. Add `setBackground` to the script API, a Background video preview option on the demo page that updates the snippet and shows the video behind the page content, update the README, and bump the cache to `video-v12`.

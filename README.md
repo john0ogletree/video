@@ -17,6 +17,8 @@ Add the stylesheet and the script to a page, then put `data-player` on any video
 
 Allow `video.jao.life` in the page's content security policy for styles and scripts. The player makes no other request and sets no cookies.
 
+The demo page snippet embeds `player.css` in a `<style>` tag, so one paste works without a stylesheet link. A page that embeds the styles needs `style-src 'unsafe-inline'` in its content security policy. The linked stylesheet above also works.
+
 ## Size
 
 Set `data-width` and `data-height` on the video to size the player box. Use CSS lengths such as `320px`, `60vw`, `100vw` or `100%`; a plain number is pixels. The plain `width` and `height` attributes also work with pixel numbers.
@@ -99,9 +101,9 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the image that ot
 - `index.html` — the demo page and the usage notes.
 - `player.js` — the player utility.
 - `player.css` — the player styles, self-contained under `.vp`.
-- `demo.js` — the preview options, Background video, Theme buttons and Width and Height inputs on the demo page: they change the demo player and update the usage snippet.
+- `demo.js` — the preview options, Background video, Theme buttons and Width and Height inputs on the demo page: they change the demo player and update the usage snippet. It reads `player.css` and embeds the styles inline in the snippet.
 - `register.js` — registers the service worker.
-- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v12`; change that name when the page changes in a way the old copy must not keep. The service worker fetches the page files with `cache: "no-cache"`, so a returning browser checks for new copies instead of keeping the 10 minute cache from GitHub Pages. The demo page links the player files with a `?v=1.3.0` query for the same reason.
+- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v13`; change that name when the page changes in a way the old copy must not keep. The service worker fetches the page files with `cache: "no-cache"`, so a returning browser checks for new copies instead of keeping the 10 minute cache from GitHub Pages. The demo page links the player files with a `?v=1.3.1` query for the same reason.
 - `manifest.webmanifest` — the name, colours and icons used when the page is added to a home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster and its captions.
 - `CNAME` — the subdomain name for GitHub Pages.

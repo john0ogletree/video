@@ -5,8 +5,16 @@
 (() => {
   "use strict";
 
-  const BASE = '<link rel="stylesheet" href="https://video.jao.life/player.css">\n' +
-    '<script src="https://video.jao.life/player.js" defer><\/script>\n\n';
+  const SCRIPT = '<script src="https://video.jao.life/player.js" defer><\/script>';
+  let cssText = "";
+
+  // Embed player.css in a style tag so one paste works with no stylesheet link.
+  function base() {
+    const style = cssText
+      ? "<style>\n" + cssText + "\n</style>\n"
+      : '<link rel="stylesheet" href="https://video.jao.life/player.css">\n';
+    return style + SCRIPT + "\n\n";
+  }
 
   const PRESETS = {
     default: { width: "", height: "" },
@@ -49,16 +57,16 @@
     if (background) {
       let attrs = " data-background";
       if (theme) attrs += ' data-theme="' + theme + '"';
-      return BASE + '<video data-player' + attrs + ' src="clip.mp4" muted loop autoplay playsinline></video>';
+      return base() + '<video data-player' + attrs + ' src="clip.mp4" muted loop autoplay playsinline></video>';
     }
     let attrs = "";
     if (width) attrs += ' data-width="' + width + '"';
     if (height) attrs += ' data-height="' + height + '"';
     if (theme) attrs += ' data-theme="' + theme + '"';
     if (fullPage) {
-      return BASE + '<video data-player' + attrs + ' src="clip.mp4" muted loop autoplay playsinline></video>';
+      return base() + '<video data-player' + attrs + ' src="clip.mp4" muted loop autoplay playsinline></video>';
     }
-    return BASE + '<video data-player' + attrs + ' src="clip.mp4" poster="poster.jpg" playsinline>\n' +
+    return base() + '<video data-player' + attrs + ' src="clip.mp4" poster="poster.jpg" playsinline>\n' +
       '  <track kind="captions" src="captions.vtt" srclang="en" label="English" default>\n' +
       '</video>';
   }
@@ -240,6 +248,15 @@
     });
 
     render();
+
+    fetch("./player.css", { cache: "no-cache" })
+      .then((response) => (response.ok ? response.text() : ""))
+      .then((text) => {
+        if (!text.trim()) return;
+        cssText = text.trim();
+        render();
+      })
+      .catch(() => {});
   }
 
   if (document.readyState === "loading") {
