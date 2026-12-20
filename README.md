@@ -72,7 +72,7 @@ The script finds every `video[data-player]` on the page, wraps it, and builds th
 - Themes from `data-theme`: `classic`, `neon` and `paper`.
 - An aspect ratio that follows the video once its size is known, so the layout does not jump. A set `data-height` keeps the box size instead, and the picture fills it with `object-fit: cover`.
 
-The styles in `player.css` are self-contained under `.vp` and do not need the shared stylesheet. They use the `.vp-*` class names, a 12 px text floor, fluid sizes and no `clamp()`. On small players the volume slider hides, and on very small players the time hides too, so the controls stay on one row.
+The styles in `player.css` are self-contained under `.vp` and do not need the shared stylesheet. Like the shared `kernel.css`, it is a utility-first file: `.vp` holds the tokens and themes, and single-purpose `.vp-*` utility classes style the markup that `player.js` builds. State, container and reduced-motion variants use colon class names such as `vp-hover:bg-hover` and `vp-max-460:hidden`. The rules stay unlayered, so a host page's own CSS does not override the player. They keep a 12 px text floor, fluid sizes and no `clamp()`. On small players the volume slider hides, and on very small players the time hides too, so the controls stay on one row.
 
 The demo page also has a script API:
 
@@ -100,10 +100,10 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the image that ot
 
 - `index.html` — the demo page and the usage notes.
 - `player.js` — the player utility.
-- `player.css` — the player styles, self-contained under `.vp`.
+- `player.css` — the player utility-first styles, self-contained under `.vp`.
 - `demo.js` — the preview options, Background video, Theme buttons and Width and Height inputs on the demo page: they change the demo player and update the usage snippet. It reads `player.css`, embeds the styles inline in the snippet, and wires the Copy snippet button.
 - `register.js` — registers the service worker.
-- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v14`; change that name when the page changes in a way the old copy must not keep. The service worker fetches the page files with `cache: "no-cache"`, so a returning browser checks for new copies instead of keeping the 10 minute cache from GitHub Pages. The demo page links the player files with a `?v=1.3.2` query for the same reason.
+- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v15`; change that name when the page changes in a way the old copy must not keep. The service worker fetches the page files with `cache: "no-cache"`, so a returning browser checks for new copies instead of keeping the 10 minute cache from GitHub Pages. The demo page links the player files with a `?v=1.3.3` query for the same reason.
 - `manifest.webmanifest` — the name, colours and icons used when the page is added to a home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster and its captions.
 - `CNAME` — the subdomain name for GitHub Pages.

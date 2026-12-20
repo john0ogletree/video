@@ -5,14 +5,14 @@
   "use strict";
 
   const ICONS = {
-    play: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
-    pause: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>',
-    volume: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-    muted: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-    pip: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="11" width="7" height="5" rx="1" fill="currentColor"/></svg>',
-    fullscreen: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    exitFullscreen: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    bigPlay: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg>'
+    play: '<svg class="vp-w-icon vp-h-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
+    pause: '<svg class="vp-w-icon vp-h-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>',
+    volume: '<svg class="vp-w-icon vp-h-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    muted: '<svg class="vp-w-icon vp-h-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    pip: '<svg class="vp-w-icon vp-h-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="11" width="7" height="5" rx="1" fill="currentColor"/></svg>',
+    fullscreen: '<svg class="vp-w-icon vp-h-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    exitFullscreen: '<svg class="vp-w-icon vp-h-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    bigPlay: '<svg class="vp-w-big-icon vp-h-big-icon vp-ml-big-icon vp-max-340:w-big-icon vp-max-340:h-big-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg>'
   };
 
   const SPEEDS = [0.5, 1, 1.25, 1.5, 2];
@@ -61,10 +61,65 @@
     );
   }
 
+  const VIDEO_CLASSES = [
+    "vp-video", "vp-block", "vp-w-full", "vp-h-full", "vp-max-w-none", "vp-m-0",
+    "vp-bg-canvas", "vp-object-contain", "vp-cursor-pointer"
+  ];
+
+  const BTN_UTILITIES = [
+    "vp-inline-flex", "vp-items-center", "vp-justify-center", "vp-flex-none",
+    "vp-min-w-btn", "vp-h-btn", "vp-p-0", "vp-px-6", "vp-border-btn", "vp-rounded-btn",
+    "vp-bg-btn", "vp-text-fg", "vp-text-13",
+    "vp-font-inherit", "vp-cursor-pointer", "vp-transition-btn",
+    "vp-hover:bg-hover", "vp-focus-visible:outline-accent-inset",
+    "vp-active:scale-96", "vp-on:text-accent", "vp-on:underline",
+    "vp-max-340:min-w-btn", "vp-max-340:px-4"
+  ].join(" ");
+
+  const BIG_UTILITIES = [
+    "vp-absolute", "vp-left-50", "vp-top-50", "vp-z-2", "vp-grid", "vp-place-center",
+    "vp-w-big", "vp-h-big", "vp-p-0", "vp-border-big", "vp-rounded-big",
+    "vp-bg-big", "vp-text-fg", "vp-font-inherit", "vp-cursor-pointer",
+    "vp-transform-center", "vp-transition-big", "vp-hover:bg-big-hover",
+    "vp-hover:scale-big", "vp-focus-visible:outline-accent-3",
+    "vp-playing:opacity-0", "vp-playing:pointer-events-none",
+    "vp-ended:opacity-1", "vp-ended:pointer-events-auto", "vp-ended:scale-92",
+    "vp-max-340:w-big", "vp-max-340:h-big"
+  ].join(" ");
+
+  const CONTROL_UTILITIES = [
+    "vp-absolute", "vp-left-0", "vp-right-0", "vp-bottom-0", "vp-z-3",
+    "vp-p-controls", "vp-bg-controls", "vp-text-13", "vp-leading-12",
+    "vp-max-340:p-controls"
+  ].join(" ");
+
+  const TRACK_UTILITIES = [
+    "vp-relative", "vp-w-full", "vp-h-track", "vp-rounded-pill", "vp-bg-track"
+  ].join(" ");
+
+  const FILL_UTILITIES = [
+    "vp-absolute", "vp-left-0", "vp-top-0", "vp-bottom-0", "vp-w-0",
+    "vp-rounded-pill"
+  ].join(" ");
+
+  const THUMB_UTILITIES = [
+    "vp-absolute", "vp-right-thumb", "vp-top-50", "vp-w-thumb", "vp-h-thumb",
+    "vp-rounded-thumb", "vp-bg-thumb", "vp-shadow", "vp-transform-y-center",
+    "vp-opacity-0", "vp-transition-thumb", "vp-progress-hover:opacity-1",
+    "vp-progress-focus-visible:opacity-1", "vp-progress-dragging:opacity-1"
+  ].join(" ");
+
+  const VOLUME_RANGE_UTILITIES = [
+    "vp-volume-range", "vp-appearance-none", "vp-w-volume", "vp-h-volume",
+    "vp-mr-volume", "vp-p-0", "vp-bg-transparent", "vp-cursor-pointer",
+    "vp-max-460:hidden", "vp-focus-visible:outline-accent",
+    "vp-focus-visible:rounded-6"
+  ].join(" ");
+
   function button(className, label, inner) {
     const el = document.createElement("button");
     el.type = "button";
-    el.className = "vp-btn " + className;
+    el.className = "vp-btn " + className + " " + BTN_UTILITIES;
     el.setAttribute("aria-label", label);
     el.title = label;
     el.innerHTML = inner;
@@ -78,7 +133,9 @@
     const background = video.hasAttribute("data-background");
 
     const wrapper = document.createElement("div");
-    wrapper.className = "vp";
+    wrapper.className = "vp vp-relative vp-block vp-overflow-hidden vp-container vp-tap-transparent " +
+      "vp-bg-canvas vp-text-fg vp-font-vp vp-w-player vp-aspect-16-9 vp-rounded " +
+      "vp-focus-visible:outline-accent";
     let theme = readTheme(video);
     applyTheme(wrapper, theme);
     wrapper.tabIndex = 0;
@@ -101,22 +158,23 @@
     video.removeAttribute("controls");
     if (!video.hasAttribute("playsinline")) video.setAttribute("playsinline", "");
     if (!video.hasAttribute("preload")) video.setAttribute("preload", "metadata");
-    video.classList.add("vp-video");
+    video.classList.add(...VIDEO_CLASSES);
 
     // Big center play button, shown while the video is paused.
     const bigPlay = document.createElement("button");
     bigPlay.type = "button";
-    bigPlay.className = "vp-big";
+    bigPlay.className = "vp-big " + BIG_UTILITIES;
     bigPlay.setAttribute("aria-label", "Play");
     bigPlay.innerHTML = ICONS.bigPlay;
     wrapper.appendChild(bigPlay);
 
     // Bottom control bar.
     const controls = document.createElement("div");
-    controls.className = "vp-controls";
+    controls.className = "vp-controls " + CONTROL_UTILITIES;
 
     const progress = document.createElement("div");
-    progress.className = "vp-progress";
+    progress.className = "vp-progress vp-relative vp-flex vp-items-center vp-h-progress vp-px-4 " +
+      "vp-cursor-pointer vp-touch-none vp-focus-visible:outline-accent-1 vp-focus-visible:rounded-6";
     progress.setAttribute("role", "slider");
     progress.setAttribute("tabindex", "0");
     progress.setAttribute("aria-label", "Seek");
@@ -125,27 +183,30 @@
     progress.setAttribute("aria-valuenow", "0");
     progress.setAttribute("aria-valuetext", "0:00 of 0:00");
     progress.innerHTML =
-      '<div class="vp-track"><div class="vp-buffer"></div><div class="vp-played"><span class="vp-thumb"></span></div></div>';
+      '<div class="vp-track ' + TRACK_UTILITIES + '">' +
+      '<div class="vp-buffer ' + FILL_UTILITIES + ' vp-bg-buffer"></div>' +
+      '<div class="vp-played ' + FILL_UTILITIES + ' vp-bg-played">' +
+      '<span class="vp-thumb ' + THUMB_UTILITIES + '"></span></div></div>';
     const bufferEl = progress.querySelector(".vp-buffer");
     const playedEl = progress.querySelector(".vp-played");
 
     const bar = document.createElement("div");
-    bar.className = "vp-bar";
+    bar.className = "vp-bar vp-flex vp-items-center vp-gap-2 vp-min-w-0";
 
     const playBtn = button("vp-play", "Play", ICONS.play);
     const timeEl = document.createElement("span");
-    timeEl.className = "vp-time";
+    timeEl.className = "vp-time vp-flex-none vp-px-4 vp-text-12 vp-tabular-nums vp-whitespace-nowrap vp-max-340:hidden";
     timeEl.setAttribute("aria-live", "off");
     timeEl.innerHTML = '<span class="vp-cur">0:00</span> / <span class="vp-dur">0:00</span>';
     const curEl = timeEl.querySelector(".vp-cur");
     const durEl = timeEl.querySelector(".vp-dur");
 
     const volumeGroup = document.createElement("div");
-    volumeGroup.className = "vp-volume";
+    volumeGroup.className = "vp-volume vp-flex vp-items-center vp-flex-none";
     const muteBtn = button("vp-mute", "Mute", ICONS.volume);
     const volumeInput = document.createElement("input");
     volumeInput.type = "range";
-    volumeInput.className = "vp-volume-range";
+    volumeInput.className = VOLUME_RANGE_UTILITIES;
     volumeInput.min = "0";
     volumeInput.max = "1";
     volumeInput.step = "0.05";
@@ -155,7 +216,7 @@
     volumeGroup.appendChild(volumeInput);
 
     const spacer = document.createElement("span");
-    spacer.className = "vp-spacer";
+    spacer.className = "vp-spacer vp-flex-1 vp-min-w-0";
 
     const ccBtn = button("vp-cc", "Captions", "CC");
     ccBtn.setAttribute("aria-pressed", "false");
@@ -596,7 +657,7 @@
         (document.exitFullscreen || document.webkitExitFullscreen).call(document);
       }
       wrapper.parentNode.insertBefore(video, wrapper);
-      video.classList.remove("vp-video");
+      video.classList.remove(...VIDEO_CLASSES);
       video.removeAttribute("style");
       wrapper.remove();
       delete video.__vp;
