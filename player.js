@@ -75,6 +75,8 @@
     if (!video || video.__vp) return video && video.__vp;
     if (video.tagName !== "VIDEO") return null;
 
+    const background = video.hasAttribute("data-background");
+
     const wrapper = document.createElement("div");
     wrapper.className = "vp";
     let theme = readTheme(video);
@@ -182,6 +184,62 @@
     let lastVolume = video.volume > 0 ? video.volume : 1;
     let dragging = false;
     let wasPlaying = false;
+    let backgroundOn = false;
+    let backgroundSaved = null;
+
+    // Background mode: fixed full page video behind content, muted, looped and
+    // without controls. Respect reduced motion by holding on the poster.
+    function setBackground(on) {
+      on = Boolean(on);
+      if (on === backgroundOn) return backgroundOn;
+      backgroundOn = on;
+      if (on) {
+        backgroundSaved = {
+          muted: video.muted,
+          loop: video.loop,
+          autoplay: video.autoplay,
+          playing: !video.paused && !video.ended
+        };
+        wrapper.classList.add("vp-background");
+        wrapper.removeAttribute("role");
+        wrapper.removeAttribute("aria-label");
+        wrapper.setAttribute("aria-hidden", "true");
+        wrapper.tabIndex = -1;
+        video.muted = true;
+        video.loop = true;
+        video.setAttribute("playsinline", "");
+        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce) {
+          video.autoplay = false;
+          video.pause();
+        } else {
+          video.autoplay = true;
+          const p = video.play();
+          if (p && p.catch) p.catch(() => {});
+        }
+      } else {
+        wrapper.classList.remove("vp-background");
+        wrapper.setAttribute("role", "region");
+        wrapper.setAttribute("aria-label", video.getAttribute("aria-label") || "Video player");
+        wrapper.removeAttribute("aria-hidden");
+        wrapper.tabIndex = 0;
+        const saved = backgroundSaved;
+        backgroundSaved = null;
+        if (saved) {
+          video.muted = saved.muted;
+          video.loop = saved.loop;
+          video.autoplay = saved.autoplay;
+          if (saved.playing) {
+            const p = video.play();
+            if (p && p.catch) p.catch(() => {});
+          } else {
+            video.pause();
+          }
+        }
+      }
+      syncAll();
+      return backgroundOn;
+    }
 
     // --- state sync ---
 
@@ -533,6 +591,7 @@
 
     function destroy() {
       video.removeEventListener("click", togglePlay);
+      if (backgroundOn) setBackground(false);
       if (document.fullscreenElement === wrapper) {
         (document.exitFullscreen || document.webkitExitFullscreen).call(document);
       }
@@ -552,6 +611,7 @@
       togglePlay,
       seek: seekTo,
       sync: syncAll,
+      setBackground,
       setTheme: (name) => {
         const raw = String(name == null ? "" : name).trim().toLowerCase();
         theme = THEMES.indexOf(raw) !== -1 ? raw : "";
@@ -563,6 +623,7 @@
 
     syncAspect();
     syncAll();
+    if (background) setBackground(true);
     return controller;
   }
 
@@ -575,7 +636,7 @@
     if (video && video.__vp) video.__vp.destroy();
   }
 
-  const api = { attach, scan, detach, version: "1.2.0" };
+  const api = { attach, scan, detach, version: "1.3.0" };
   window.VideoPlayer = api;
 
   if (document.readyState === "loading") {

@@ -1,6 +1,6 @@
 // Demo page preview options. Each preset, or a typed width and height, resizes
-// the demo player and adds the matching data-width and data-height attributes
-// to the usage snippet.
+// the demo player. Background video makes it a page background. Each choice
+// updates the usage snippet.
 
 (() => {
   "use strict";
@@ -45,7 +45,12 @@
     return "";
   }
 
-  function snippetFor(width, height, fullPage, theme) {
+  function snippetFor(width, height, fullPage, theme, background) {
+    if (background) {
+      let attrs = " data-background";
+      if (theme) attrs += ' data-theme="' + theme + '"';
+      return BASE + '<video data-player' + attrs + ' src="clip.mp4" muted loop autoplay playsinline></video>';
+    }
     let attrs = "";
     if (width) attrs += ' data-width="' + width + '"';
     if (height) attrs += ' data-height="' + height + '"';
@@ -66,11 +71,13 @@
     const heightInput = document.getElementById("preview-height");
     const buttons = Array.from(document.querySelectorAll("[data-size]"));
     const themeButtons = Array.from(document.querySelectorAll("button[data-theme]"));
+    const shell = video ? video.closest(".player-shell") : null;
     if (!video || !code || !closeBtn || !widthInput || !heightInput || !buttons.length || !themeButtons.length) return;
 
     const controller = video.__vp || (window.VideoPlayer && window.VideoPlayer.attach(video));
     if (!controller || !controller.el) return;
     const wrapper = controller.el;
+    const lightQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
 
     // Keep a typed size that is wider than the page inside the demo shell.
     wrapper.style.maxWidth = "100%";
@@ -80,6 +87,7 @@
     closeBtn.style.zIndex = "41";
 
     let overlay = false;
+    let background = false;
     let theme = "";
 
     function restoreAspect() {
@@ -96,17 +104,23 @@
       const width = validSize(rawWidth);
       const height = validSize(rawHeight);
       const key = presetKey(rawWidth, rawHeight);
-      const fullPage = key === "cover";
+      const fullPage = !background && key === "cover";
       const coverOpen = fullPage && overlay;
 
+      widthInput.disabled = background;
+      heightInput.disabled = background;
       widthInput.setAttribute("aria-invalid", rawWidth && !width ? "true" : "false");
       heightInput.setAttribute("aria-invalid", rawHeight && !height ? "true" : "false");
+
+      if (controller.setBackground) controller.setBackground(background);
 
       wrapper.style.removeProperty("--vp-width");
       wrapper.style.removeProperty("--vp-height");
       wrapper.classList.remove("vp-fill");
 
-      if (coverOpen) {
+      if (background) {
+        wrapper.style.removeProperty("aspect-ratio");
+      } else if (coverOpen) {
         wrapper.style.setProperty("--vp-width", cssSize(width));
         wrapper.style.setProperty("--vp-height", cssSize(height));
         wrapper.classList.add("vp-fill");
@@ -130,26 +144,47 @@
         wrapper.style.zIndex = "40";
         wrapper.style.borderRadius = "0";
         document.body.style.overflow = "hidden";
-        closeBtn.hidden = false;
       } else {
         wrapper.style.removeProperty("position");
         wrapper.style.removeProperty("inset");
         wrapper.style.removeProperty("z-index");
         wrapper.style.removeProperty("border-radius");
         document.body.style.overflow = "";
-        closeBtn.hidden = true;
       }
 
+      // On a light page, veil the video lightly so dark page text stays easy to read.
+      if (background) {
+        const light = !lightQuery || lightQuery.matches;
+        wrapper.style.setProperty("--vp-scrim", light ? "rgba(243, 246, 240, 0.8)" : "rgba(11, 13, 12, 0.64)");
+      } else {
+        wrapper.style.removeProperty("--vp-scrim");
+      }
+
+      // Keep the background layer rendered while removing the empty shell box.
+      if (shell) shell.style.display = background ? "contents" : "";
+
+      const open = coverOpen || background;
+      closeBtn.hidden = !open;
+      closeBtn.textContent = background ? "Close background preview" : "Close full page preview";
+
       for (const button of buttons) {
-        button.setAttribute("aria-pressed", button.dataset.size === key ? "true" : "false");
+        const active = background ? button.dataset.size === "background" : button.dataset.size === key;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
       }
       for (const button of themeButtons) {
         button.setAttribute("aria-pressed", button.dataset.theme === (theme || "default") ? "true" : "false");
       }
-      code.textContent = snippetFor(width, height, fullPage, theme);
+      code.textContent = snippetFor(width, height, fullPage, theme, background);
     }
 
-    function closeCover() {
+    function closePreview() {
+      if (background) {
+        background = false;
+        render();
+        const btn = buttons.find((button) => button.dataset.size === "background");
+        if (btn) btn.focus();
+        return;
+      }
       if (!overlay) return;
       overlay = false;
       render();
@@ -160,8 +195,15 @@
     for (const button of buttons) {
       button.addEventListener("click", () => {
         const key = button.dataset.size;
+        if (key === "background") {
+          background = true;
+          overlay = false;
+          render();
+          return;
+        }
         const preset = PRESETS[key];
         if (!preset) return;
+        background = false;
         widthInput.value = preset.width;
         heightInput.value = preset.height;
         overlay = key === "cover";
@@ -171,6 +213,7 @@
     }
 
     function onInput() {
+      background = false;
       const wasOpen = overlay;
       const key = presetKey(widthInput.value.trim(), heightInput.value.trim());
       overlay = key === "cover";
@@ -191,9 +234,9 @@
     widthInput.addEventListener("input", onInput);
     heightInput.addEventListener("input", onInput);
 
-    closeBtn.addEventListener("click", closeCover);
+    closeBtn.addEventListener("click", closePreview);
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeCover();
+      if (event.key === "Escape") closePreview();
     });
 
     render();

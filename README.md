@@ -29,7 +29,17 @@ When you set a height, the player keeps that box and the picture fills it with `
 
 Without a width or height, the player fills its container width and keeps the video aspect ratio.
 
-The demo page has a Preview group under the demo player: Default, 240 × 150 and Full page cover, plus Width and Height inputs. Pick an option or type any width and height, such as `320`, `60vw` or `100vh`, to preview that size and add the matching `data-width` and `data-height` attributes to the usage snippet. A plain number is pixels. Full page cover fills the screen until you close the preview. The demo preview keeps a width that is wider than the page inside the demo shell.
+The demo page has a Preview group under the demo player: Default, 240 × 150, Full page cover and Background video, plus Width and Height inputs. Pick an option or type any width and height, such as `320`, `60vw` or `100vh`, to preview that size and add the matching `data-width` and `data-height` attributes to the usage snippet. A plain number is pixels. Full page cover fills the screen until you close the preview. Background video shows the video behind the demo page content and adds `data-background` to the snippet. The demo preview keeps a width that is wider than the page inside the demo shell.
+
+## Background video
+
+Add `data-background` to make the video a fixed full page background behind the page content:
+
+```html
+<video data-player data-background src="clip.mp4" poster="poster.jpg" playsinline></video>
+```
+
+The script mutes the video, makes it loop, starts playback and hides the controls and the big play button. The layer uses `position: fixed; inset: 0; z-index: -1` and `object-fit: cover`. A dark shade (`--vp-scrim`, default `rgba(0, 0, 0, 0.3)`) sits over the picture; set `--vp-scrim` in your own CSS to change or remove it. When the device asks for reduced motion, the video does not autoplay and holds on the poster. The API also has `setBackground(true)` or `setBackground(false)` to change the mode after attach.
 
 ## Themes
 
@@ -56,6 +66,7 @@ The script finds every `video[data-player]` on the page, wraps it, and builds th
 - Playback speed: 0.5×, 1×, 1.25×, 1.5× and 2×.
 - Picture in picture and fullscreen, when the browser has them.
 - Keyboard shortcuts when the player has focus: Space or K to play or pause, arrow left and right to seek 5 seconds, Shift with the arrows for 10 seconds, up and down for volume, M for mute, F for fullscreen, C for captions, P for picture in picture, and 0 to 9 to jump to 0% to 90% of the clip.
+- Background video from `data-background`: it fills the page behind the content, loops muted and hides the controls.
 - Themes from `data-theme`: `classic`, `neon` and `paper`.
 - An aspect ratio that follows the video once its size is known, so the layout does not jump. A set `data-height` keeps the box size instead, and the picture fills it with `object-fit: cover`.
 
@@ -67,6 +78,7 @@ The demo page also has a script API:
 - `VideoPlayer.scan(root)` finds and attaches every `video[data-player]` under `root`, or the whole page by default.
 - `VideoPlayer.detach(video)` removes the controls and puts the video back as it was.
 - `VideoPlayer.attach(video).setTheme(name)` changes a player's theme after attach, with `classic`, `neon`, `paper` or `default`.
+- `VideoPlayer.attach(video).setBackground(on)` switches background video mode on or off after attach.
 
 ## What this is
 
@@ -87,9 +99,9 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the image that ot
 - `index.html` — the demo page and the usage notes.
 - `player.js` — the player utility.
 - `player.css` — the player styles, self-contained under `.vp`.
-- `demo.js` — the preview options, Theme buttons and Width and Height inputs on the demo page: they change the demo player and update the usage snippet.
+- `demo.js` — the preview options, Background video, Theme buttons and Width and Height inputs on the demo page: they change the demo player and update the usage snippet.
 - `register.js` — registers the service worker.
-- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v11`; change that name when the page changes in a way the old copy must not keep. The service worker fetches the page files with `cache: "no-cache"`, so a returning browser checks for new copies instead of keeping the 10 minute cache from GitHub Pages.
+- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v12`; change that name when the page changes in a way the old copy must not keep. The service worker fetches the page files with `cache: "no-cache"`, so a returning browser checks for new copies instead of keeping the 10 minute cache from GitHub Pages. The demo page links the player files with a `?v=1.3.0` query for the same reason.
 - `manifest.webmanifest` — the name, colours and icons used when the page is added to a home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster and its captions.
 - `CNAME` — the subdomain name for GitHub Pages.

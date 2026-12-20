@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-20
 
+### 03:00 ET
+
+- Add background video mode with `data-background`. The player becomes a fixed full page layer behind the page content, fills the screen with `object-fit: cover`, loops muted with no controls, and holds on the poster when the device asks for reduced motion. Add `setBackground` to the script API, a Background video preview option on the demo page that updates the snippet and shows the video behind the page content, update the README, and bump the cache to `video-v12`.
+
 ### 02:50 ET
 
 - Make the service worker fetch page files with `cache: "no-cache"`, and add a `?v=1.2.0` query to the demo page player files. A browser with a cached old `demo.js` or `player.css` now loads the new theme files, and the service worker cache keeps the new copies. Bump the cache to `video-v11`.

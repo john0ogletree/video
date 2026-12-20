@@ -21,6 +21,7 @@
   --vp-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
   --vp-cue-bg: rgba(0, 0, 0, 0.72);
   --vp-cue-fg: #ffffff;
+  --vp-scrim: rgba(0, 0, 0, 0.3);
   --vp-font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   position: relative;
   display: block;
@@ -65,6 +66,36 @@
 
 .vp.vp-fill .vp-video {
   object-fit: cover;
+}
+
+/* Background video: full page layer behind page content. */
+.vp.vp-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+  pointer-events: none;
+}
+
+.vp.vp-background .vp-video {
+  object-fit: cover;
+}
+
+.vp.vp-background .vp-controls,
+.vp.vp-background .vp-big {
+  display: none;
+}
+
+.vp.vp-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--vp-scrim);
+  pointer-events: none;
 }
 
 .vp [hidden] {
