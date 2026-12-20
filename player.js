@@ -16,7 +16,7 @@
   };
 
   const SPEEDS = [0.5, 1, 1.25, 1.5, 2];
-  const THEMES = ["classic", "neon", "paper"];
+  const THEMES = ["classic", "neon", "paper", "glass"];
 
   function readTheme(video) {
     const raw = (video.getAttribute("data-theme") || "").trim().toLowerCase();
@@ -69,7 +69,7 @@
   const BTN_UTILITIES = [
     "vp-inline-flex", "vp-items-center", "vp-justify-center", "vp-flex-none",
     "vp-min-w-btn", "vp-h-btn", "vp-p-0", "vp-px-6", "vp-border-btn", "vp-rounded-btn",
-    "vp-bg-btn", "vp-text-fg", "vp-text-13",
+    "vp-bg-btn", "vp-text-fg", "vp-text-13", "vp-shadow-btn", "vp-backdrop",
     "vp-font-inherit", "vp-cursor-pointer", "vp-transition-btn",
     "vp-hover:bg-hover", "vp-focus-visible:outline-accent-inset",
     "vp-active:scale-96", "vp-on:text-accent", "vp-on:underline",
@@ -79,7 +79,8 @@
   const BIG_UTILITIES = [
     "vp-absolute", "vp-left-50", "vp-top-50", "vp-z-2", "vp-grid", "vp-place-center",
     "vp-w-big", "vp-h-big", "vp-p-0", "vp-border-big", "vp-rounded-big",
-    "vp-bg-big", "vp-text-fg", "vp-font-inherit", "vp-cursor-pointer",
+    "vp-bg-big", "vp-text-fg", "vp-shadow-btn", "vp-backdrop",
+    "vp-font-inherit", "vp-cursor-pointer",
     "vp-transform-center", "vp-transition-big", "vp-hover:bg-big-hover",
     "vp-hover:scale-big", "vp-focus-visible:outline-accent-3",
     "vp-playing:opacity-0", "vp-playing:pointer-events-none",
@@ -89,8 +90,8 @@
 
   const CONTROL_UTILITIES = [
     "vp-absolute", "vp-left-0", "vp-right-0", "vp-bottom-0", "vp-z-3",
-    "vp-p-controls", "vp-bg-controls", "vp-text-13", "vp-leading-12",
-    "vp-max-340:p-controls"
+    "vp-p-controls", "vp-bg-controls", "vp-shadow-controls", "vp-backdrop",
+    "vp-text-13", "vp-leading-12", "vp-max-340:p-controls"
   ].join(" ");
 
   const TRACK_UTILITIES = [

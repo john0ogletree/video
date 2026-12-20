@@ -27,6 +27,9 @@
   --vp-cue-bg: rgba(0, 0, 0, 0.72);
   --vp-cue-fg: #ffffff;
   --vp-scrim: rgba(0, 0, 0, 0.3);
+  --vp-backdrop: none;
+  --vp-btn-shadow: none;
+  --vp-controls-shadow: none;
   --vp-font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -102,6 +105,33 @@
   --vp-shadow: 0 1px 3px rgba(42, 33, 24, 0.35);
   --vp-cue-bg: rgba(42, 33, 24, 0.9);
   --vp-cue-fg: #fffaf0;
+}
+
+/* Apple Liquid Glass feel: frosted controls, bright edges and pill buttons. */
+.vp[data-vp-theme="glass"] {
+  --vp-accent: #64d2ff;
+  --vp-fg: #ffffff;
+  --vp-radius: 24px;
+  --vp-canvas: #06080d;
+  --vp-hover: rgba(255, 255, 255, 0.22);
+  --vp-track: rgba(255, 255, 255, 0.26);
+  --vp-buffer: rgba(255, 255, 255, 0.46);
+  --vp-played-bg: linear-gradient(90deg, rgba(255, 255, 255, 0.95), #64d2ff);
+  --vp-controls-bg: linear-gradient(to top, rgba(120, 170, 255, 0.24), rgba(255, 255, 255, 0.08) 65%, rgba(255, 255, 255, 0.03));
+  --vp-big-bg: rgba(255, 255, 255, 0.16);
+  --vp-big-hover: rgba(255, 255, 255, 0.28);
+  --vp-big-border: rgba(255, 255, 255, 0.55);
+  --vp-btn-radius: 999px;
+  --vp-btn-bg: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
+  --vp-btn-border: 1px solid rgba(255, 255, 255, 0.34);
+  --vp-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.12), 0 6px 16px rgba(0, 0, 0, 0.22);
+  --vp-thumb: #ffffff;
+  --vp-volume-fill: #ffffff;
+  --vp-shadow: 0 0 8px rgba(100, 210, 255, 0.65);
+  --vp-cue-bg: rgba(10, 20, 35, 0.62);
+  --vp-cue-fg: #ffffff;
+  --vp-backdrop: blur(22px) saturate(180%);
+  --vp-controls-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
 /* Layout */
@@ -195,6 +225,9 @@
 .vp-rounded-thumb { border-radius: var(--vp-thumb-radius); }
 .vp-rounded-pill { border-radius: 999px; }
 .vp-shadow { box-shadow: var(--vp-shadow); }
+.vp-shadow-btn { box-shadow: var(--vp-btn-shadow, none); }
+.vp-shadow-controls { box-shadow: var(--vp-controls-shadow, none); }
+.vp-backdrop { -webkit-backdrop-filter: var(--vp-backdrop, none); backdrop-filter: var(--vp-backdrop, none); }
 .vp-opacity-0 { opacity: 0; }
 .vp-transition-big { transition: background-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease; }
 .vp-transition-thumb { transition: opacity 0.12s ease; }

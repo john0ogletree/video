@@ -27,7 +27,8 @@
     default: "",
     classic: "classic",
     neon: "neon",
-    paper: "paper"
+    paper: "paper",
+    glass: "glass"
   };
 
   function cssSize(value) {

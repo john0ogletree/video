@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-20
 
+### 05:40 ET
+
+- Add the `glass` theme, an Apple Liquid Glass feel. It uses frosted translucent controls with `backdrop-filter`, bright borders, pill buttons, glossy shadows, rounded corners and a soft cyan glow. Add the Liquid glass button to the demo Theme group, refresh the theme docs, bump the cache to `video-v16` and bump the demo asset queries to `?v=1.3.4`.
+
 ### 05:30 ET
 
 - Rewrite `player.css` in the same utility-first style as `kernel.css`. `.vp` holds the tokens and the three themes. Single-purpose `.vp-*` utility classes style the markup that `player.js` builds. State, container and reduced-motion variants use colon class names such as `vp-hover:bg-hover`, `vp-max-460:hidden` and `vp-playing:opacity-0`. The rules stay unlayered, so a host page's own CSS does not override the player. Add `data-vp-theme` classic underline on `.is-on` buttons as a theme variant. Bump the cache to `video-v15` and the demo asset queries to `?v=1.3.3`.
