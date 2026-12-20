@@ -64,8 +64,11 @@
 
 &lt;video data-player src="clip.mp4" poster="poster.jpg" playsinline&gt;
   &lt;track kind="captions" src="captions.vtt" srclang="en" label="English" default&gt;
-&lt;/video&gt;</code></pre>
-      <p class="note m-calc-8px-3vw-0-0 color-muted-12 text-max-12px-calc-10-5px-25vw leading-7">Add <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">video.jao.life</code> to your content security policy for styles and scripts. The player needs no other request and sets no cookies.</p>
+&lt;/video&gt;
+
+&lt;!-- Full page cover --&gt;
+&lt;video data-player data-width="100vw" data-height="100vh" src="clip.mp4" muted loop autoplay playsinline&gt;&lt;/video&gt;</code></pre>
+      <p class="note m-calc-8px-3vw-0-0 color-muted-12 text-max-12px-calc-10-5px-25vw leading-7">Add <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">video.jao.life</code> to your content security policy for styles and scripts. Set <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-width</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-height</code> to size the player, such as <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">100vw</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">100vh</code> for a full page cover. A set height fills the box and crops the picture. The player needs no other request and sets no cookies.</p>
     </section>
 
     <section class="features mt-calc-20px-1vw" aria-labelledby="features-title">
@@ -77,6 +80,7 @@
         <li class="mt-4px">Captions button when the video has a captions or subtitles track.</li>
         <li class="mt-4px">Playback speed: 0.5×, 1×, 1.25×, 1.5× and 2×.</li>
         <li class="mt-4px">Picture in picture and fullscreen, when the browser has them.</li>
+        <li class="mt-4px">Width and height from <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-width</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-height</code>, or the plain <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">width</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">height</code> attributes. A set height fills the box and crops the picture, for a full page cover.</li>
         <li class="mt-4px">Script API: <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">VideoPlayer.attach(video)</code>, <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">VideoPlayer.scan()</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">VideoPlayer.detach(video)</code> for videos added later.</li>
       </ul>
     </section>

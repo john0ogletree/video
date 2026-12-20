@@ -17,6 +17,18 @@ Add the stylesheet and the script to a page, then put `data-player` on any video
 
 Allow `video.jao.life` in the page's content security policy for styles and scripts. The player makes no other request and sets no cookies.
 
+## Size
+
+Set `data-width` and `data-height` on the video to size the player box. Use CSS lengths such as `320px`, `60vw`, `100vw` or `100%`; a plain number is pixels. The plain `width` and `height` attributes also work with pixel numbers.
+
+When you set a height, the player keeps that box and the picture fills it with `object-fit: cover`. It crops the picture instead of adding black bars. This works for a full page cover:
+
+```html
+<video data-player data-width="100vw" data-height="100vh" src="clip.mp4" muted loop autoplay playsinline></video>
+```
+
+Without a width or height, the player fills its container width and keeps the video aspect ratio.
+
 ## What it does
 
 The script finds every `video[data-player]` on the page, wraps it, and builds the controls. It turns off the browser controls and shows its own:
@@ -28,7 +40,7 @@ The script finds every `video[data-player]` on the page, wraps it, and builds th
 - Playback speed: 0.5×, 1×, 1.25×, 1.5× and 2×.
 - Picture in picture and fullscreen, when the browser has them.
 - Keyboard shortcuts when the player has focus: Space or K to play or pause, arrow left and right to seek 5 seconds, Shift with the arrows for 10 seconds, up and down for volume, M for mute, F for fullscreen, C for captions, P for picture in picture, and 0 to 9 to jump to 0% to 90% of the clip.
-- An aspect ratio that follows the video once its size is known, so the layout does not jump.
+- An aspect ratio that follows the video once its size is known, so the layout does not jump. A set `data-height` keeps the box size instead, and the picture fills it with `object-fit: cover`.
 
 The styles in `player.css` are self-contained under `.vp` and do not need the shared stylesheet. They use the `.vp-*` class names, a 12 px text floor, fluid sizes and no `clamp()`. On small players the volume slider hides, and on very small players the time hides too, so the controls stay on one row.
 
@@ -58,7 +70,7 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the image that ot
 - `player.js` — the player utility.
 - `player.css` — the player styles, self-contained under `.vp`.
 - `register.js` — registers the service worker.
-- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v6`; change that name when the page changes in a way the old copy must not keep.
+- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v7`; change that name when the page changes in a way the old copy must not keep.
 - `manifest.webmanifest` — the name, colours and icons used when the page is added to a home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster and its captions.
 - `CNAME` — the subdomain name for GitHub Pages.

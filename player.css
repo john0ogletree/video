@@ -10,7 +10,7 @@
   --vp-font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   position: relative;
   display: block;
-  width: 100%;
+  width: var(--vp-width, 100%);
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--vp-radius);
@@ -41,6 +41,16 @@
   background: #000000;
   object-fit: contain;
   cursor: pointer;
+}
+
+/* A set height pins the player box and crops the picture to fill it. */
+.vp.vp-fill {
+  height: var(--vp-height);
+  aspect-ratio: auto;
+}
+
+.vp.vp-fill .vp-video {
+  object-fit: cover;
 }
 
 .vp [hidden] {

@@ -32,6 +32,13 @@
     return Math.min(max, Math.max(min, value));
   }
 
+  // A plain number is pixels. Any other value stays as a CSS length.
+  function readSize(video, dataName, attrName) {
+    const raw = (video.getAttribute(dataName) || video.getAttribute(attrName) || "").trim();
+    if (!raw) return "";
+    return /^\d+(?:\.\d+)?$/.test(raw) ? raw + "px" : raw;
+  }
+
   function seekableEnd(video) {
     const d = video.duration;
     return isFinite(d) && d > 0 ? d : 0;
@@ -62,6 +69,15 @@
     wrapper.tabIndex = 0;
     wrapper.setAttribute("role", "region");
     wrapper.setAttribute("aria-label", video.getAttribute("aria-label") || "Video player");
+
+    // Size from data-width and data-height, or plain width and height attributes.
+    const width = readSize(video, "data-width", "width");
+    const height = readSize(video, "data-height", "height");
+    if (width) wrapper.style.setProperty("--vp-width", width);
+    if (height) {
+      wrapper.style.setProperty("--vp-height", height);
+      wrapper.classList.add("vp-fill");
+    }
 
     video.parentNode.insertBefore(wrapper, video);
     wrapper.appendChild(video);
@@ -237,6 +253,7 @@
     }
 
     function syncAspect() {
+      if (height) return;
       if (video.videoWidth > 0 && video.videoHeight > 0) {
         wrapper.style.aspectRatio = video.videoWidth + " / " + video.videoHeight;
       }
@@ -539,7 +556,7 @@
     if (video && video.__vp) video.__vp.destroy();
   }
 
-  const api = { attach, scan, detach, version: "1.0.0" };
+  const api = { attach, scan, detach, version: "1.1.0" };
   window.VideoPlayer = api;
 
   if (document.readyState === "loading") {

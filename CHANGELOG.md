@@ -2,6 +2,12 @@
 
 Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-20
+
+### 00:31 ET
+
+- Let the video tag set the player size with `data-width` and `data-height`, or the plain `width` and `height` attributes. Values are CSS lengths such as `100vw` and `100vh`, or plain numbers in pixels. A set height keeps the box and fills it with `object-fit: cover`, so the video works as a full page cover. Update the demo page and README, and bump the cache to `video-v7`.
+
 ## 2026-12-19
 
 ### 23:48 ET
