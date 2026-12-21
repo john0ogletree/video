@@ -1,8 +1,9 @@
 // Keeps the Video page, its player files and its shared stylesheet so it opens
 // with no network. The demo clip follows the same rule.
 
-const CACHE = "video-v17";
+const CACHE = "video-v18";
 const CSS = "https://css.jao.life/kernel.css";
+const SITE = "https://css.jao.life/site.js";
 const FILES = ["./", "./index.html", "./player.js", "./player.css", "./demo.js", "./register.js", "./manifest.webmanifest", "./demo.vtt", "./demo-poster.png"];
 
 self.addEventListener("install", (event) => {
@@ -15,6 +16,10 @@ self.addEventListener("install", (event) => {
     try {
       const style = await fetch(CSS, { mode: "no-cors", cache: "no-cache" });
       if (style.ok || style.type === "opaque") await cache.put(CSS, style);
+    } catch (error) {}
+    try {
+      const site = await fetch(SITE, { mode: "no-cors", cache: "no-cache" });
+      if (site.ok || site.type === "opaque") await cache.put(SITE, site);
     } catch (error) {}
     await self.skipWaiting();
   })());
@@ -33,8 +38,8 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   if (request.mode === "navigate") {
     event.respondWith(page(request));
-  } else if (request.url === CSS) {
-    event.respondWith(style(request));
+  } else if (request.url === CSS || request.url === SITE) {
+    event.respondWith(shared(request));
   } else if (new URL(request.url).origin === self.location.origin) {
     event.respondWith(asset(request));
   }
@@ -59,14 +64,14 @@ async function page(request) {
   }
 }
 
-async function style(request) {
+async function shared(request) {
   const cache = await caches.open(CACHE);
   try {
     const fresh = await fetch(request, { cache: "no-cache" });
-    if (fresh.ok || fresh.type === "opaque") await cache.put(CSS, fresh.clone());
+    if (fresh.ok || fresh.type === "opaque") await cache.put(request.url, fresh.clone());
     return fresh;
   } catch (error) {
-    const kept = await cache.match(CSS, { ignoreVary: true });
+    const kept = await cache.match(request.url, { ignoreVary: true });
     if (kept) return kept;
     throw error;
   }

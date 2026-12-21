@@ -85,11 +85,13 @@ The demo page also has a script API:
 
 ## What this is
 
-The demo page is `index.html`, with `player.js`, `player.css`, `demo.js`, `sw.js`, `register.js` and `manifest.webmanifest`. Its page styles come from the shared stylesheet at [css.jao.life/kernel.css](https://css.jao.life/kernel.css), with the demo page styles (`.page-video`) as utility classes on the page elements. The player files themselves do not use that stylesheet. A service worker keeps the page, the player files and the shared stylesheet in the browser, so the page opens with no network. There is no build step, no npm, no cookies, no tracking and no API keys.
+The demo page is `index.html`, with `player.js`, `player.css`, `demo.js`, `sw.js`, `register.js` and `manifest.webmanifest`. Its page styles come from the shared stylesheet at [css.jao.life/kernel.css](https://css.jao.life/kernel.css), with the demo page styles (`.page-video`) as utility classes on the page elements. The player files themselves do not use that stylesheet. A service worker keeps the page, the player files, the shared stylesheet and the shared helper script in the browser, so the page opens with no network. There is no build step, no npm, no cookies, no tracking and no API keys.
 
 The tab icon, app icons and share card are in the `media` repo, served at `media.jao.life`, at `video/favicon.svg`, `video/favicon.ico`, `video/icon-192.png`, `video/icon-512.png`, `video/apple-touch-icon.png` and `video/og.png`. The tab icon and app icons show the J ring around a film strip with a play triangle. The SVG tab icon follows the light or dark setting of the device; the app icons stay black on white. The share card shows the mark in a white tile next to the page title.
 
-The demo clip `demo.mp4` is 6 seconds long, 960 × 540, with the captions in `demo.vtt` and the poster in `demo-poster.png`. Footer links go to `jao.life` and the privacy policy at `privacy.jao.life`.
+The demo clip `demo.mp4` is 6 seconds long, 960 × 540, with the captions in `demo.vtt` and the poster in `demo-poster.png`.
+
+The footer has an About this site note, an Updated date, a Share this page button and links to `jao.life`, the Updates page at `jao.life/updates/` and the privacy policy at `privacy.jao.life`. The Share button uses the browser share sheet when there is one and copies the link otherwise. The Auto, Light and Dark theme buttons come from the shared helper script `https://css.jao.life/site.js`; the page allows `https://css.jao.life` in `script-src`. The choice is stored in this browser only, under `jao-theme` in local storage, and is never sent anywhere. With no script the page follows the device theme. `404.html` is the shared not-found page.
 
 ## Share card
 
@@ -104,9 +106,10 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the image that ot
 - `player.css` — the player utility-first styles, self-contained under `.vp`.
 - `demo.js` — the preview options, Background video, Theme buttons and Width and Height inputs on the demo page: they change the demo player and update the usage snippet. It reads `player.css`, embeds the styles inline in the snippet, and wires the Copy snippet button.
 - `register.js` — registers the service worker.
-- `sw.js` — keeps the page, the player files and the shared stylesheet for offline use. The cache is named `video-v17`; change that name when the page changes in a way the old copy must not keep. The service worker fetches the page files with `cache: "no-cache"`, so a returning browser checks for new copies instead of keeping the 10 minute cache from GitHub Pages. The demo page links the player files with a `?v=1.3.5` query for the same reason.
+- `sw.js` — keeps the page, the player files, the shared stylesheet and `site.js` for offline use. The cache is named `video-v18`; change that name when the page changes in a way the old copy must not keep. The service worker fetches the page files with `cache: "no-cache"`, so a returning browser checks for new copies instead of keeping the 10 minute cache from GitHub Pages. The demo page links the player files with a `?v=1.3.5` query for the same reason.
 - `manifest.webmanifest` — the name, colours and icons used when the page is added to a home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster and its captions.
+- `404.html` — the shared not-found page, from the `css` repo.
 - `CNAME` — the subdomain name for GitHub Pages.
 
 The sites have no build step and no npm.

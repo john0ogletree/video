@@ -4,6 +4,13 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-20
 
+### 22:05 ET
+
+- Add the shared footer to the Video page: an About this site note, an Updated December 20, 2026 date, a Share this page button (browser share sheet, or copy the link), and links to jao.life, the Updates page and the privacy policy.
+- Load the shared helper script `https://css.jao.life/site.js` and allow it in the CSP `script-src`. Its Auto, Light and Dark buttons let visitors pick a theme; the choice is saved in this browser only (`jao-theme` in local storage). Note the script, the footer and the 404 page in the README.
+- Add the shared `404.html` not-found page.
+- Cache `site.js` beside the shared stylesheet and bump the cache to `video-v18`.
+
 ### 06:00 ET
 
 - New icons and share card for Video. The tab icon and app icons now show the J ring around a film strip with a play triangle, in place of the phone frame. Redraw `video/favicon.svg`, `video/favicon.ico`, `video/icon-192.png`, `video/icon-512.png`, `video/apple-touch-icon.png` and `video/og.png` in the `media` repo. The share card shows the mark in a white tile next to the title. Update the icon notes in both READMEs.

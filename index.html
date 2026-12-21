@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://css.jao.life 'unsafe-inline'; script-src 'self'; worker-src 'self'; manifest-src 'self'; img-src 'self' data: https://media.jao.life; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://css.jao.life 'unsafe-inline'; script-src 'self' https://css.jao.life; worker-src 'self'; manifest-src 'self'; img-src 'self' data: https://media.jao.life; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0b0d0c" media="(prefers-color-scheme: dark)">
@@ -29,6 +29,7 @@
   <link rel="icon" href="https://media.jao.life/video/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="https://media.jao.life/video/favicon.svg" sizes="any">
   <link rel="stylesheet" href="https://css.jao.life/kernel.css">
+  <script src="https://css.jao.life/site.js"></script>
   <link rel="stylesheet" href="./player.css?v=1.3.5">
 </head>
 <body class="page-video m-0 min-h-100vh min-h-1 p-max-12px-env-safe-area-inset-top-m-3b90 bg-radial-gradient-70pct-34pct-at-50p-fd4f text-text font-sans font-smooth-1 motion-off-video">
@@ -134,7 +135,12 @@
 
   <button type="button" id="cover-close" class="inline-flex items-center justify-center min-h-44px p-10px-14px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent focus-visible-outline-3 focus-visible-outline-offset-1 hidden-display-none" hidden>Close full page preview</button>
 
-  <footer class="privacy-foot mt-calc-22px-1vw color-muted-12 text-max-12px-calc-11px-2vw text-center"><a href="https://jao.life/" class="inline-flex items-center justify-center min-h-44px p-0-8px rounded-8px text-muted underline underline-offset-2em hover-color-text focus-visible-outline-3 focus-visible-outline-offset-1">jao.life</a> · <a href="https://privacy.jao.life/" class="inline-flex items-center justify-center min-h-44px p-0-8px rounded-8px text-muted underline underline-offset-2em hover-color-text focus-visible-outline-3 focus-visible-outline-offset-1">Privacy policy</a></footer>
+  <footer class="site-foot">
+    <p>About this site: the player runs in this browser with no dependencies and no build step. No cookies, no accounts, no tracking. Your theme choice is saved in this browser only.</p>
+    <p>Updated December 20, 2026.</p>
+    <div class="foot-actions"><button type="button" class="site-btn" data-share><span class="action-label">Share this page</span></button></div>
+    <nav class="foot-links" aria-label="Site links"><a href="https://jao.life/">jao.life</a> <a href="https://jao.life/updates/">Updates</a> <a href="https://privacy.jao.life/">Privacy policy</a></nav>
+  </footer>
 
   <script src="./player.js?v=1.3.5" defer></script>
   <script src="./demo.js?v=1.3.5" defer></script>
