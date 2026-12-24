@@ -91,7 +91,7 @@ The tab icon, app icons and share card are in the `media` repo, served at `media
 
 The demo clip `demo.mp4` is 6 seconds long, 960 × 540, with the captions in `demo.vtt` and the poster in `demo-poster.png`.
 
-The footer has an About this site note, an Updated date, a Share this page button and links to `jao.life`, the Updates page at `updates.jao.life` and the privacy policy at `privacy.jao.life`. The Share button uses the browser share sheet when there is one and copies the link otherwise. The Auto, Light and Dark theme buttons come from the shared helper script `https://css.jao.life/site.js`; the page allows `https://css.jao.life` in `script-src`. The choice is stored in this browser only, under `jao-theme` in local storage, and is never sent anywhere. With no script the page follows the device theme. `404.html` is the shared not-found page.
+The footer has an About this site note, an Updated date, a Share this page button and links to `jao.life`, the Updates page at `updates.jao.life` and the privacy policy at `privacy.jao.life`. The Share button uses the browser share sheet when there is one and copies the link otherwise. The Auto, Light and Dark theme buttons come from the shared helper script `https://js.jao.life/site.js?v=1`; the page allows `https://js.jao.life` in `script-src`. The choice is stored in this browser only, under `jao-theme` in local storage, and is never sent anywhere. With no script the page follows the device theme. `404.html` is the shared not-found page.
 
 ## Share card
 
@@ -106,7 +106,7 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the image that ot
 - `player.css` — the player utility-first styles, self-contained under `.vp`.
 - `demo.js` — the preview options, Background video, Theme buttons and Width and Height inputs on the demo page: they change the demo player and update the usage snippet. It reads `player.css`, embeds the styles inline in the snippet, and wires the Copy snippet button.
 - `register.js` — registers the service worker.
-- `sw.js` — keeps the page, the player files, the shared stylesheet and `site.js` for offline use. The cache is named `video-v19`; change that name when the page changes in a way the old copy must not keep. The service worker fetches the page files with `cache: "no-cache"`, so a returning browser checks for new copies instead of keeping the 10 minute cache from GitHub Pages. The demo page links the player files with a `?v=1.3.5` query for the same reason.
+- `sw.js` — keeps the page, the player files, the shared stylesheet and `site.js` for offline use. The cache is named `video-v20`; change that name when the page changes in a way the old copy must not keep. The service worker fetches the page files with `cache: "no-cache"`, so a returning browser checks for new copies instead of keeping the 10 minute cache from GitHub Pages. The demo page links the player files with a `?v=1.3.5` query for the same reason.
 - `manifest.webmanifest` — the name, colours and icons used when the page is added to a home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster and its captions.
 - `404.html` — the shared not-found page, from the `css` repo.
