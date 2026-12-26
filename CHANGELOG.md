@@ -2,6 +2,12 @@
 
 Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-26
+
+### 17:15 ET
+
+- Keep the keyboard shortcut list in two columns on phones. Remove the `max-w-480:grid-template-columns-1fr` class, bump the cache to `video-v21` and update the README.
+
 ## 2026-12-24
 
 ### 18:20 ET
