@@ -2,6 +2,12 @@
 
 Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-27
+
+### 09:50 ET
+
+- Add the work in progress notice under the header and in the footer, bump the cache to `video-v22` and update the README.
+
 ## 2026-12-26
 
 ### 17:15 ET

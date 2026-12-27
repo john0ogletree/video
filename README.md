@@ -106,7 +106,7 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the image that ot
 - `player.css` — the player utility-first styles, self-contained under `.vp`.
 - `demo.js` — the preview options, Background video, Theme buttons and Width and Height inputs on the demo page: they change the demo player and update the usage snippet. It reads `player.css`, embeds the styles inline in the snippet, and wires the Copy snippet button.
 - `register.js` — registers the service worker.
-- `sw.js` — keeps the page, the player files, the shared stylesheet and `site.js` for offline use. The cache is named `video-v21`; change that name when the page changes in a way the old copy must not keep. The service worker fetches the page files with `cache: "no-cache"`, so a returning browser checks for new copies instead of keeping the 10 minute cache from GitHub Pages. The demo page links the player files with a `?v=1.3.5` query for the same reason.
+- `sw.js` — keeps the page, the player files, the shared stylesheet and `site.js` for offline use. The page shows the work in progress notice under the header and in the footer. The cache is named `video-v22`; change that name when the page changes in a way the old copy must not keep. The service worker fetches the page files with `cache: "no-cache"`, so a returning browser checks for new copies instead of keeping the 10 minute cache from GitHub Pages. The demo page links the player files with a `?v=1.3.5` query for the same reason.
 - `manifest.webmanifest` — the name, colours and icons used when the page is added to a home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster and its captions.
 - `404.html` — the shared not-found page, from the `css` repo.
