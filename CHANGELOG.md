@@ -2,6 +2,12 @@
 
 Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-29
+
+### 18:09 ET
+
+- Convert the page from shared and page class names to utility classes. Update the footer, work-in-progress notice, badge, buttons, demo controls and 404 page. Bump the cache to `video-v23`, update `site.js` to `v=2` and update the README.
+
 ## 2026-12-27
 
 ### 09:50 ET
