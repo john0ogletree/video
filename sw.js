@@ -1,9 +1,9 @@
 // Keeps the Video page, its player files and its shared stylesheet so it opens
 // with no network. The demo clip follows the same rule.
 
-const CACHE = "video-v23";
+const CACHE = "video-v22";
 const CSS = "https://css.jao.life/kernel.css";
-const SITE = "https://js.jao.life/site.js?v=2";
+const SITE = "https://js.jao.life/site.js?v=1";
 const FILES = ["./", "./index.html", "./player.js", "./player.css", "./demo.js", "./register.js", "./manifest.webmanifest", "./demo.vtt", "./demo-poster.png"];
 
 self.addEventListener("install", (event) => {

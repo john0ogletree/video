@@ -2,6 +2,12 @@
 
 Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-30
+
+### 09:03 ET
+
+- Restore the regular page markup, class names and cache name used with the regular style sheet, and drop the utility-only conversion fixes.
+
 ## 2026-12-29
 
 ### 23:11 ET

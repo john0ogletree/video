@@ -29,29 +29,28 @@
   <link rel="icon" href="https://media.jao.life/video/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="https://media.jao.life/video/favicon.svg" sizes="any">
   <link rel="stylesheet" href="https://css.jao.life/kernel.css">
-  <script src="https://js.jao.life/site.js?v=2"></script>
+  <script src="https://js.jao.life/site.js?v=1"></script>
   <link rel="stylesheet" href="./player.css?v=1.3.5">
-  <style>[data-page="video"] *, [data-page="video"] *::before, [data-page="video"] *::after { transition: none !important; animation: none !important; }</style>
 </head>
-<body class="m-0 min-h-100vh min-h-1 p-max-12px-env-safe-area-inset-top-m-3b90 bg-radial-gradient-70pct-34pct-at-50p-fd4f text-text font-sans font-smooth-1 " data-page="video">
-  <main class="video-app w-full max-w-820px m-3 wrap-break-word">
-    <header class="flex items-center justify-space-between gap-10px mb-calc-10px-6vw">
-      <div class="flex items-center gap-8px min-w-0">
+<body class="page-video m-0 min-h-100vh min-h-1 p-max-12px-env-safe-area-inset-top-m-3b90 bg-radial-gradient-70pct-34pct-at-50p-fd4f text-text font-sans font-smooth-1 motion-off-video">
+  <main class="video-app w-full max-w-820px m-3 wrap-1">
+    <header class="topbar flex items-center justify-space-between gap-10px mb-calc-10px-6vw">
+      <div class="brand flex items-center gap-8px min-w-0">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="flex-none w-28px h-28px text-accent">
           <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
           <path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor" stroke="none"></path>
         </svg>
         <h1 class="m-0 text-max-20px-calc-17px-8vw font-bold tracking-02em leading-6">Video</h1>
       </div>
-      <span class="inline-flex flex-wrap items-baseline justify-center gap-0-15em-0-45em max-w-100pct tracking-0-01em-2 border-1px-solid-var-badge-border rounded-pill bg-badge-bg color-badge-text text-center wrap-break-word p-4px-10px text-max-12px-calc-10px-2vw font-semibold leading-11 whitespace-nowrap">Vanilla player</span>
+      <span class="badge border-1px-solid-var-badge-border rounded-pill bg-badge-bg color-badge-text p-4px-10px text-max-12px-calc-10px-2vw font-semibold leading-11 whitespace-nowrap">Vanilla player</span>
     </header>
 
-    <p class="m-0 mb-14px p-10px-12px border-1px-solid-var-line rounded-12px bg-surface text-text-primary text-max-14px-calc-12-5px-0-3vw leading-1-45"><strong>This site is a work in progress.</strong> Some pages and details may be missing or may change.</p>
+    <p class="site-wip"><strong>This site is a work in progress.</strong> Some pages and details may be missing or may change.</p>
 
-    <p class="m-0-0-calc-14px-8vw max-w-62ch color-muted-12 text-max-13px-calc-11-5px-35vw leading-7">A small video player with no dependencies. Add <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-player</code> to a video tag and paste one snippet. The snippet embeds the styles and loads the script. It builds its own controls, captions, speed, picture in picture and fullscreen.</p>
+    <p class="lede m-0-0-calc-14px-8vw max-w-62ch color-muted-12 text-max-13px-calc-11-5px-35vw leading-7">A small video player with no dependencies. Add <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-player</code> to a video tag and paste one snippet. The snippet embeds the styles and loads the script. It builds its own controls, captions, speed, picture in picture and fullscreen.</p>
 
     <section class="demo mt-calc-20px-1vw" aria-label="Demo player">
-      <div class="p-calc-6px-4vw border-1 rounded-calc-14px-5vw bg-surface-2 shadow-shadow">
+      <div class="player-shell p-calc-6px-4vw border-1 rounded-calc-14px-5vw bg-surface-2 shadow-shadow">
         <video data-player poster="./demo-poster.png" preload="metadata" aria-label="Demo clip of the vanilla video player">
           <source src="./demo.mp4" type="video/mp4">
           <track kind="captions" src="./demo.vtt" srclang="en" label="English" default>
@@ -87,7 +86,7 @@
       <p class="note m-calc-8px-3vw-0-0 color-muted-12 text-max-12px-calc-10-5px-25vw leading-7">A 6-second demo clip with English captions. Use the controls, or tap the picture and try the keys below.</p>
     </section>
 
-    <section class="mt-calc-20px-1vw" aria-labelledby="use-title">
+    <section class="use mt-calc-20px-1vw" aria-labelledby="use-title">
       <div class="flex items-center justify-space-between gap-8px m-0-0-calc-8px-3vw">
         <h2 id="use-title" class="m-0 text-max-15px-calc-13px-35vw font-bold tracking-01em">Use it</h2>
         <button type="button" id="copy-snippet" class="inline-flex items-center justify-center flex-none min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1">Copy snippet</button>
@@ -104,7 +103,7 @@
 
     <section class="features mt-calc-20px-1vw" aria-labelledby="features-title">
       <h2 id="features-title" class="m-0-0-calc-8px-3vw text-max-15px-calc-13px-35vw font-bold tracking-01em">What it does</h2>
-      <ul class="m-0 pl-1-2em text-text text-max-13px-calc-11-5px-3vw leading-9">
+      <ul class="list m-0 pl-1-2em text-text text-max-13px-calc-11-5px-3vw leading-9">
         <li>Play and pause, with a big play button over the poster.</li>
         <li class="mt-4px">Timeline with drag to seek, a buffered bar and keyboard steps.</li>
         <li class="mt-4px">Current time and length, mute and a volume slider.</li>
@@ -121,15 +120,15 @@
     <section class="keys mt-calc-20px-1vw" aria-labelledby="keys-title">
       <h2 id="keys-title" class="m-0-0-calc-8px-3vw text-max-15px-calc-13px-35vw font-bold tracking-01em">Keyboard</h2>
       <ul class="key-list list-none m-0 p-close grid grid-template-columns-repeat-2-minmax-0-1fr gap-8px-16px color-muted-12 text-max-12px-calc-11px-25vw leading-7">
-        <li><kbd class="inline-block min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">Space</kbd> or <kbd class="inline-block min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">K</kbd> play or pause</li>
-        <li><kbd class="inline-block min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">←</kbd> <kbd class="inline-block min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">→</kbd> back or forward 5 seconds</li>
-        <li><kbd class="inline-block min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">Shift</kbd> + <kbd class="inline-block min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">←</kbd> <kbd class="inline-block min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">→</kbd> back or forward 10 seconds</li>
-        <li><kbd class="inline-block min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">↑</kbd> <kbd class="inline-block min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">↓</kbd> volume up or down</li>
-        <li><kbd class="inline-block min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">M</kbd> mute or unmute</li>
-        <li><kbd class="inline-block min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">F</kbd> fullscreen</li>
-        <li><kbd class="inline-block min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">C</kbd> captions on, next track, or off</li>
-        <li><kbd class="inline-block min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">P</kbd> picture in picture</li>
-        <li><kbd class="inline-block min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">0</kbd>–<kbd class="inline-block min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">9</kbd> jump to 0%–90% of the video</li>
+        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">Space</kbd> or <kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">K</kbd> play or pause</li>
+        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">←</kbd> <kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">→</kbd> back or forward 5 seconds</li>
+        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">Shift</kbd> + <kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">←</kbd> <kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">→</kbd> back or forward 10 seconds</li>
+        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">↑</kbd> <kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">↓</kbd> volume up or down</li>
+        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">M</kbd> mute or unmute</li>
+        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">F</kbd> fullscreen</li>
+        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">C</kbd> captions on, next track, or off</li>
+        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">P</kbd> picture in picture</li>
+        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">0</kbd>–<kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">9</kbd> jump to 0%–90% of the video</li>
       </ul>
     </section>
 
@@ -138,11 +137,11 @@
 
   <button type="button" id="cover-close" class="inline-flex items-center justify-center min-h-44px p-10px-14px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent focus-visible-outline-3 focus-visible-outline-offset-1 hidden-display-none" hidden>Close full page preview</button>
 
-  <footer class="w-full max-w-100pct mt-calc-14px-0-5vw mx-auto pt-10px px-0 pb-14px border-t-hairline text-secondary-soft text-max-12px-calc-11-4px-0-14vw leading-1-5 text-center print:display-none" data-site-foot>
-    <p class="my-6px mx-auto max-w-62ch">About this site: the player runs in this browser with no dependencies and no build step. This site is a work in progress. No cookies, no accounts, no tracking. Your theme choice is saved in this browser only.</p>
-    <p class="my-6px mx-auto max-w-62ch">Updated December 22, 2026.</p>
-    <div class="flex flex-wrap items-center justify-center gap-8px my-6px mx-auto"><button type="button" class="inline-flex items-center justify-center gap-6px min-h-44px min-w-44px px-14px py-0 border-1px-solid-hairline rounded-10px bg-panel-soft text-primary-soft font-inherit text-max-12px-calc-11-4px-0-14vw leading-1-2 text-center no-underline cursor-pointer transition-border-bg-color-0-15s-ease hover-border-accent-soft active-transform-scale-0-98 data-copied-true-border-accent-soft data-shared-true-border-accent-soft focus-visible-outline-accent-2 motion-reduce:transition-none-2 motion-reduce:active-transform-none" data-share><span data-action-label>Share this page</span></button></div>
-    <nav class="flex flex-wrap items-center justify-center gap-x-2px" aria-label="Site links"><a class="inline-flex items-center justify-center min-h-44px px-10px rounded-8px color-inherit underline underline-offset-18em hover-color-text-primary-soft" href="https://jao.life/">jao.life</a> <a class="inline-flex items-center justify-center min-h-44px px-10px rounded-8px color-inherit underline underline-offset-18em hover-color-text-primary-soft" href="https://updates.jao.life/">Updates</a> <a class="inline-flex items-center justify-center min-h-44px px-10px rounded-8px color-inherit underline underline-offset-18em hover-color-text-primary-soft" href="https://privacy.jao.life/">Privacy policy</a></nav>
+  <footer class="site-foot">
+    <p>About this site: the player runs in this browser with no dependencies and no build step. This site is a work in progress. No cookies, no accounts, no tracking. Your theme choice is saved in this browser only.</p>
+    <p>Updated December 22, 2026.</p>
+    <div class="foot-actions"><button type="button" class="site-btn" data-share><span class="action-label">Share this page</span></button></div>
+    <nav class="foot-links" aria-label="Site links"><a href="https://jao.life/">jao.life</a> <a href="https://updates.jao.life/">Updates</a> <a href="https://privacy.jao.life/">Privacy policy</a></nav>
   </footer>
 
   <script src="./player.js?v=1.3.5" defer></script>
