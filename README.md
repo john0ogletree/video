@@ -131,7 +131,7 @@ Its page styles come from [css.jao.life/kernel.css](https://css.jao.life/kernel.
 A service worker keeps the page, the player files, the shared style sheets, and the shared helper script in the browser, so the page opens with no network.
 There is no build step, no ready-made code packages, no cookies, no tracking, and no API keys.
 
-The tab icon, home-screen icons, and share card are in the `media` repo at `media.jao.life/video/`.
+The tab icon and home-screen icons are in the `icon` repo at `icon.jao.life/video/`. The share card is in the `media` repo at `media.jao.life/video/`.
 The tab icon and home-screen icons show the J ring around a film strip with a play triangle. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white. The share card shows the mark in a white tile next to the page title.
 
 The demo clip `demo.mp4` is 6 seconds long, 960 × 540, with captions in `demo.vtt` and the poster in `demo-poster.png`.
@@ -154,7 +154,7 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the picture that 
 - `player.js` — the player tool.
 - `demo.js` — the preview options, Background video, Theme buttons, and Width and Height inputs on the demo page. They change the demo player and update the usage sample. It connects the **Copy snippet** button.
 - `register.js` — starts the service worker.
-- `sw.js` — keeps the page, the player files, the shared style sheets, and `site.js` for offline use. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `video-v27`. Change that name when the page changes in a way the old copy must not keep. The service worker asks the network for a new copy of each page file every time (`cache: "no-cache"`), so a returning browser checks for new copies instead of keeping the 10-minute saved copy from GitHub Pages. The demo page loads the player files with a version number (`?v=1.3.5`) for the same reason.
+- `sw.js` — keeps the page, the player files, the shared style sheets, and `site.js` for offline use. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `video-v28`. Change that name when the page changes in a way the old copy must not keep. The service worker asks the network for a new copy of each page file every time (`cache: "no-cache"`), so a returning browser checks for new copies instead of keeping the 10-minute saved copy from GitHub Pages. The demo page loads the player files with a version number (`?v=1.3.5`) for the same reason.
 - `manifest.webmanifest` — the web manifest. It gives the site its name, colours, and icons for the home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster picture (a PNG image file), and its captions.
 - `404.html` — the shared not-found page, from the `css` repo.
