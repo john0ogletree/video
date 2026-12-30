@@ -13,7 +13,7 @@
   function base() {
     const style = cssText
       ? "<style>\n" + cssText + "\n</style>\n"
-      : '<link rel="stylesheet" href="https://video.jao.life/player.css">\n';
+      : '<link rel="stylesheet" href="https://css.jao.life/player.css">\n';
     return style + SCRIPT + "\n\n";
   }
 
@@ -324,7 +324,7 @@
 
     render();
 
-    fetch("./player.css", { cache: "no-cache" })
+    fetch("https://css.jao.life/player.css", { cache: "no-cache" })
       .then((response) => (response.ok ? response.text() : ""))
       .then((text) => {
         if (!text.trim()) return;

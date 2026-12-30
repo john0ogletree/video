@@ -33,7 +33,7 @@ The site also has a demo page (a sample page) that shows the player at work.
 Add the style sheet and the script to a page, then put `data-player` on any video:
 
 ```html
-<link rel="stylesheet" href="https://video.jao.life/player.css">
+<link rel="stylesheet" href="https://css.jao.life/player.css">
 <script src="https://video.jao.life/player.js" defer></script>
 
 <video data-player src="clip.mp4" poster="poster.jpg" playsinline>
@@ -41,10 +41,10 @@ Add the style sheet and the script to a page, then put `data-player` on any vide
 </video>
 ```
 
-Allow `video.jao.life` in the page's content security policy for styles and scripts. The content security policy is a safety rule that says which sites a page may load files from.
+Allow `css.jao.life` in the page's content security policy for styles and `video.jao.life` for scripts. The content security policy is a safety rule that says which sites a page may load files from.
 The player makes no other request and sets no cookies.
 
-The short code sample on the demo page puts `player.css` inside a `<style>` tag, so one paste works without a style sheet link. The **Copy snippet** button next to the sample copies the whole sample, including the styles written inside it.
+The short code sample on the demo page puts the styles from `https://css.jao.life/player.css` inside a `<style>` tag, so one paste works without a style sheet link. The **Copy snippet** button next to the sample copies the whole sample, including the styles written inside it.
 A page that puts the styles inside the page needs `style-src 'unsafe-inline'` in its content security policy. The linked style sheet above also works.
 
 ## Set the size
@@ -111,7 +111,7 @@ The script finds every `video[data-player]` on the page, wraps it, and builds th
 - Themes from `data-theme`: `classic`, `neon`, `paper`, and `glass`.
 - The shape (aspect ratio) follows the video once its size is known, so the layout does not jump. A set `data-height` keeps the box size instead, and the picture is cropped to fill it (`object-fit: cover`).
 
-The styles in `player.css` are self-contained under `.vp` and do not need the shared style sheet.
+The styles in `player.css`, served from `css.jao.life/player.css`, are self-contained under `.vp` and do not need the shared style sheet.
 Like the shared `kernel.css`, it is built from small style names that each do one job: `.vp` holds the settings and themes, and small `.vp-*` classes style the elements that `player.js` builds.
 Some style names have a prefix with a colon. For example, `vp-hover:bg-hover` applies on hover, and `vp-max-460:hidden` applies when the player is 460 pixels wide or less.
 The rules stay unlayered (outside style layers), so a page's own CSS does not override the player. Text stays at 12 px or larger, and sizes scale smoothly with the player.
@@ -127,8 +127,8 @@ The demo page also lets other scripts control the player. These commands are a s
 
 ## What this site is
 
-The demo page is `index.html`, with `player.js`, `player.css`, `demo.js`, `sw.js`, `register.js`, and `manifest.webmanifest`.
-Its page styles come from the shared style sheet at [css.jao.life/kernel.css](https://css.jao.life/kernel.css), with the demo page styles in `.page-video`. The player files themselves do not use that style sheet.
+The demo page is `index.html`, with `player.js`, `demo.js`, `sw.js`, `register.js`, and `manifest.webmanifest`.
+Its page styles come from [css.jao.life/kernel.css](https://css.jao.life/kernel.css) and [css.jao.life/player.css](https://css.jao.life/player.css), with the demo page styles in `.page-video`. The player files themselves do not use `kernel.css`.
 A service worker keeps the page, the player files, the shared style sheet, and the shared helper script in the browser, so the page opens with no network.
 There is no build step, no ready-made code packages, no cookies, no tracking, and no API keys.
 
@@ -153,13 +153,13 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the picture that 
 
 - `index.html` — the demo page and the usage notes.
 - `player.js` — the player tool.
-- `player.css` — the player styles, self-contained under `.vp`.
-- `demo.js` — the preview options, Background video, Theme buttons, and Width and Height inputs on the demo page. They change the demo player and update the usage sample. It reads `player.css`, puts the styles inside the sample, and connects the **Copy snippet** button.
+- `demo.js` — the preview options, Background video, Theme buttons, and Width and Height inputs on the demo page. They change the demo player and update the usage sample. It reads `https://css.jao.life/player.css`, puts the styles inside the sample, and connects the **Copy snippet** button.
 - `register.js` — starts the service worker.
-- `sw.js` — keeps the page, the player files, the shared style sheet, and `site.js` for offline use. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `video-v22`. Change that name when the page changes in a way the old copy must not keep. The service worker asks the network for a new copy of each page file every time (`cache: "no-cache"`), so a returning browser checks for new copies instead of keeping the 10-minute saved copy from GitHub Pages. The demo page loads the player files with a version number (`?v=1.3.5`) for the same reason.
+- `sw.js` — keeps the page, the player files, the shared style sheets, and `site.js` for offline use. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `video-v23`. Change that name when the page changes in a way the old copy must not keep. The service worker asks the network for a new copy of each page file every time (`cache: "no-cache"`), so a returning browser checks for new copies instead of keeping the 10-minute saved copy from GitHub Pages. The demo page loads the player files with a version number (`?v=1.3.5`) for the same reason.
 - `manifest.webmanifest` — the web manifest. It gives the site its name, colours, and icons for the home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster picture (a PNG image file), and its captions.
 - `404.html` — the shared not-found page, from the `css` repo.
 - `CNAME` — the file that holds the site's web address for GitHub Pages.
 
+The player style sheet `player.css` lives in the `css` repo at `css.jao.life/player.css`.
 The site has no build step and no ready-made code packages.

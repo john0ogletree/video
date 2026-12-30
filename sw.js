@@ -1,10 +1,11 @@
 // Keeps the Video page, its player files and its shared stylesheet so it opens
 // with no network. The demo clip follows the same rule.
 
-const CACHE = "video-v22";
+const CACHE = "video-v23";
 const CSS = "https://css.jao.life/kernel.css";
+const PLAYER_CSS = "https://css.jao.life/player.css";
 const SITE = "https://js.jao.life/site.js?v=1";
-const FILES = ["./", "./index.html", "./player.js", "./player.css", "./demo.js", "./register.js", "./manifest.webmanifest", "./demo.vtt", "./demo-poster.png"];
+const FILES = ["./", "./index.html", "./player.js", "./demo.js", "./register.js", "./manifest.webmanifest", "./demo.vtt", "./demo-poster.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -13,10 +14,12 @@ self.addEventListener("install", (event) => {
     const bad = responses.findIndex((response) => !response.ok);
     if (bad !== -1) throw new Error("Could not cache " + FILES[bad]);
     for (let i = 0; i < FILES.length; i++) await cache.put(FILES[i], responses[i]);
-    try {
-      const style = await fetch(CSS, { mode: "no-cors", cache: "no-cache" });
-      if (style.ok || style.type === "opaque") await cache.put(CSS, style);
-    } catch (error) {}
+    for (const url of [CSS, PLAYER_CSS]) {
+      try {
+        const style = await fetch(url, { mode: "no-cors", cache: "no-cache" });
+        if (style.ok || style.type === "opaque") await cache.put(url, style);
+      } catch (error) {}
+    }
     try {
       const site = await fetch(SITE, { mode: "no-cors", cache: "no-cache" });
       if (site.ok || site.type === "opaque") await cache.put(SITE, site);
@@ -38,7 +41,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   if (request.mode === "navigate") {
     event.respondWith(page(request));
-  } else if (request.url === CSS || request.url === SITE) {
+  } else if (request.url === CSS || request.url === PLAYER_CSS || request.url === SITE) {
     event.respondWith(shared(request));
   } else if (new URL(request.url).origin === self.location.origin) {
     event.respondWith(asset(request));

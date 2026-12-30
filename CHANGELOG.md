@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-30
 
+### 09:36 ET
+
+- Load `player.css` from `css.jao.life` instead of the repo copy, update the demo snippet, copy action, service worker, content security policy, and README.
+
 ### 09:03 ET
 
 - Restore the regular page markup, class names and cache name used with the regular style sheet, and drop the utility-only conversion fixes.
