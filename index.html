@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src https://css.jao.life 'unsafe-inline'; script-src 'self' https://js.jao.life; worker-src 'self'; manifest-src 'self'; img-src 'self' data: https://media.jao.life; media-src 'self'; connect-src 'self' https://css.jao.life; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src https://css.jao.life; script-src 'self' https://js.jao.life; worker-src 'self'; manifest-src 'self'; img-src 'self' data: https://media.jao.life; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0b0d0c" media="(prefers-color-scheme: dark)">
@@ -92,8 +92,8 @@
         <h2 id="use-title" class="m-0 text-max-15px-calc-13px-35vw font-bold tracking-01em">Use it</h2>
         <button type="button" id="copy-snippet" class="inline-flex items-center justify-center flex-none min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1">Copy snippet</button>
       </div>
-      <span id="copy-status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0"></span>
-      <pre style="max-height: 60vh; overflow-y: auto" class="m-0 p-calc-11px-5vw-calc-12px-5vw border-1 rounded-5 bg-surface-2 text-text overflow-x-auto text-max-12px-calc-10-5px-25vw leading-9"><code id="use-snippet" class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em">&lt;link rel="stylesheet" href="https://css.jao.life/player.css"&gt;
+      <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+      <pre class="use-pre m-0 p-calc-11px-5vw-calc-12px-5vw border-1 rounded-5 bg-surface-2 text-text overflow-x-auto text-max-12px-calc-10-5px-25vw leading-9"><code id="use-snippet" class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em">&lt;link rel="stylesheet" href="https://css.jao.life/player.css"&gt;
 &lt;script src="https://video.jao.life/player.js" defer&gt;&lt;/script&gt;
 
 &lt;video data-player src="clip.mp4" poster="poster.jpg" playsinline&gt;

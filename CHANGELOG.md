@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-30
 
+### 11:18 ET
+
+- Remove `'unsafe-inline'` from `style-src` and `https://css.jao.life` from `connect-src` in the content security policy. Move the two inline style attributes on the Use it sample and copy status into `video.css`, and bump the saved copy to `video-v26`.
+
 ### 10:53 ET
 
 - Make the Use it snippet link `https://css.jao.life/player.css` instead of embedding the styles, and bump the saved copy to `video-v25`.
