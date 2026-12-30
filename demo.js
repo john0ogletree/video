@@ -1,19 +1,15 @@
 // Demo page preview options. Each preset, or a typed width and height, resizes
 // the demo player. Background video makes it a page background. Each choice
-// updates the usage snippet. The copy button copies the full snippet, embedded
-// CSS included.
+// updates the usage snippet. The copy button copies the full snippet.
 
 (() => {
   "use strict";
 
   const SCRIPT = '<script src="https://video.jao.life/player.js" defer><\/script>';
-  let cssText = "";
 
-  // Embed player.css in a style tag so one paste works with no stylesheet link.
+  // Link player.css so the snippet stays short and the style sheet is cached.
   function base() {
-    const style = cssText
-      ? "<style>\n" + cssText + "\n</style>\n"
-      : '<link rel="stylesheet" href="https://css.jao.life/player.css">\n';
+    const style = '<link rel="stylesheet" href="https://css.jao.life/player.css">\n';
     return style + SCRIPT + "\n\n";
   }
 
@@ -323,15 +319,6 @@
     });
 
     render();
-
-    fetch("https://css.jao.life/player.css", { cache: "no-cache" })
-      .then((response) => (response.ok ? response.text() : ""))
-      .then((text) => {
-        if (!text.trim()) return;
-        cssText = text.trim();
-        render();
-      })
-      .catch(() => {});
   }
 
   if (document.readyState === "loading") {

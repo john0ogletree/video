@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-30
 
+### 10:53 ET
+
+- Make the Use it snippet link `https://css.jao.life/player.css` instead of embedding the styles, and bump the saved copy to `video-v25`.
+
 ### 10:01 ET
 
 - Load the page style sheet `video.css` from `css.jao.life` after `kernel.css`, keep it in the service worker, and bump the saved copy to `video-v24`.

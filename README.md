@@ -44,8 +44,7 @@ Add the style sheet and the script to a page, then put `data-player` on any vide
 Allow `css.jao.life` in the page's content security policy for styles and `video.jao.life` for scripts. The content security policy is a safety rule that says which sites a page may load files from.
 The player makes no other request and sets no cookies.
 
-The short code sample on the demo page puts the styles from `https://css.jao.life/player.css` inside a `<style>` tag, so one paste works without a style sheet link. The **Copy snippet** button next to the sample copies the whole sample, including the styles written inside it.
-A page that puts the styles inside the page needs `style-src 'unsafe-inline'` in its content security policy. The linked style sheet above also works.
+The short code sample on the demo page links the style sheet at `https://css.jao.life/player.css`. The **Copy snippet** button next to the sample copies the whole sample.
 
 ## Set the size
 
@@ -153,9 +152,9 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the picture that 
 
 - `index.html` — the demo page and the usage notes.
 - `player.js` — the player tool.
-- `demo.js` — the preview options, Background video, Theme buttons, and Width and Height inputs on the demo page. They change the demo player and update the usage sample. It reads `https://css.jao.life/player.css`, puts the styles inside the sample, and connects the **Copy snippet** button.
+- `demo.js` — the preview options, Background video, Theme buttons, and Width and Height inputs on the demo page. They change the demo player and update the usage sample. It connects the **Copy snippet** button.
 - `register.js` — starts the service worker.
-- `sw.js` — keeps the page, the player files, the shared style sheets, and `site.js` for offline use. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `video-v24`. Change that name when the page changes in a way the old copy must not keep. The service worker asks the network for a new copy of each page file every time (`cache: "no-cache"`), so a returning browser checks for new copies instead of keeping the 10-minute saved copy from GitHub Pages. The demo page loads the player files with a version number (`?v=1.3.5`) for the same reason.
+- `sw.js` — keeps the page, the player files, the shared style sheets, and `site.js` for offline use. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `video-v25`. Change that name when the page changes in a way the old copy must not keep. The service worker asks the network for a new copy of each page file every time (`cache: "no-cache"`), so a returning browser checks for new copies instead of keeping the 10-minute saved copy from GitHub Pages. The demo page loads the player files with a version number (`?v=1.3.5`) for the same reason.
 - `manifest.webmanifest` — the web manifest. It gives the site its name, colours, and icons for the home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster picture (a PNG image file), and its captions.
 - `404.html` — the shared not-found page, from the `css` repo.
