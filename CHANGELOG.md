@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-30
 
+### 12:18 ET
+
+- Replace utility classes in the video demo page, player script, and player styles with semantic component names, and bump the saved copy to `video-v27`.
+
 ### 11:18 ET
 
 - Remove `'unsafe-inline'` from `style-src` and `https://css.jao.life` from `connect-src` in the content security policy. Move the two inline style attributes on the Use it sample and copy status into `video.css`, and bump the saved copy to `video-v26`.

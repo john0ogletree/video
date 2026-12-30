@@ -111,8 +111,8 @@ The script finds every `video[data-player]` on the page, wraps it, and builds th
 - The shape (aspect ratio) follows the video once its size is known, so the layout does not jump. A set `data-height` keeps the box size instead, and the picture is cropped to fill it (`object-fit: cover`).
 
 The styles in `player.css`, served from `css.jao.life/player.css`, are self-contained under `.vp` and do not need the shared style sheet.
-Like the shared `kernel.css`, it is built from small style names that each do one job: `.vp` holds the settings and themes, and small `.vp-*` classes style the elements that `player.js` builds.
-Some style names have a prefix with a colon. For example, `vp-hover:bg-hover` applies on hover, and `vp-max-460:hidden` applies when the player is 460 pixels wide or less.
+Like the shared `kernel.css`, it is built from component class names: `.vp` holds the settings and themes, and `.vp-*` classes such as `.vp-controls`, `.vp-button`, or `.vp-time` style the parts that `player.js` builds.
+There are no utility classes or colon-prefixed variant classes. Hover and screen-size changes use normal `:hover` and `@media` rules.
 The rules stay unlayered (outside style layers), so a page's own CSS does not override the player. Text stays at 12 px or larger, and sizes scale smoothly with the player.
 On small players the volume slider hides, and on very small players the time hides too, so the controls stay on one row.
 
@@ -154,7 +154,7 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the picture that 
 - `player.js` — the player tool.
 - `demo.js` — the preview options, Background video, Theme buttons, and Width and Height inputs on the demo page. They change the demo player and update the usage sample. It connects the **Copy snippet** button.
 - `register.js` — starts the service worker.
-- `sw.js` — keeps the page, the player files, the shared style sheets, and `site.js` for offline use. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `video-v26`. Change that name when the page changes in a way the old copy must not keep. The service worker asks the network for a new copy of each page file every time (`cache: "no-cache"`), so a returning browser checks for new copies instead of keeping the 10-minute saved copy from GitHub Pages. The demo page loads the player files with a version number (`?v=1.3.5`) for the same reason.
+- `sw.js` — keeps the page, the player files, the shared style sheets, and `site.js` for offline use. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `video-v27`. Change that name when the page changes in a way the old copy must not keep. The service worker asks the network for a new copy of each page file every time (`cache: "no-cache"`), so a returning browser checks for new copies instead of keeping the 10-minute saved copy from GitHub Pages. The demo page loads the player files with a version number (`?v=1.3.5`) for the same reason.
 - `manifest.webmanifest` — the web manifest. It gives the site its name, colours, and icons for the home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster picture (a PNG image file), and its captions.
 - `404.html` — the shared not-found page, from the `css` repo.

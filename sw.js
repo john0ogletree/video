@@ -1,7 +1,7 @@
 // Keeps the Video page, its player files and its shared stylesheet so it opens
 // with no network. The demo clip follows the same rule.
 
-const CACHE = "video-v26";
+const CACHE = "video-v27";
 const CSS = "https://css.jao.life/kernel.css";
 const PAGE_CSS = "https://css.jao.life/video.css";
 const PLAYER_CSS = "https://css.jao.life/player.css";

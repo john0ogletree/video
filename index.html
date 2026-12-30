@@ -33,110 +33,110 @@
   <script src="https://js.jao.life/site.js?v=1"></script>
   <link rel="stylesheet" href="https://css.jao.life/player.css">
 </head>
-<body class="page-video m-0 min-h-100vh min-h-1 p-max-12px-env-safe-area-inset-top-m-3b90 bg-radial-gradient-70pct-34pct-at-50p-fd4f text-text font-sans font-smooth-1 motion-off-video">
-  <main class="video-app w-full max-w-820px m-3 wrap-1">
-    <header class="topbar flex items-center justify-space-between gap-10px mb-calc-10px-6vw">
-      <div class="brand flex items-center gap-8px min-w-0">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="flex-none w-28px h-28px text-accent">
+<body class="page-video">
+  <main class="video-app">
+    <header class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="brand-icon">
           <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
           <path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor" stroke="none"></path>
         </svg>
-        <h1 class="m-0 text-max-20px-calc-17px-8vw font-bold tracking-02em leading-6">Video</h1>
+        <h1 class="brand-title">Video</h1>
       </div>
-      <span class="badge border-1px-solid-var-badge-border rounded-pill bg-badge-bg color-badge-text p-4px-10px text-max-12px-calc-10px-2vw font-semibold leading-11 whitespace-nowrap">Vanilla player</span>
+      <span class="badge">Vanilla player</span>
     </header>
 
     <p class="site-wip"><strong>This site is a work in progress.</strong> Some pages and details may be missing or may change.</p>
 
-    <p class="lede m-0-0-calc-14px-8vw max-w-62ch color-muted-12 text-max-13px-calc-11-5px-35vw leading-7">A small video player with no dependencies. Add <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-player</code> to a video tag and paste one snippet. The snippet embeds the styles and loads the script. It builds its own controls, captions, speed, picture in picture and fullscreen.</p>
+    <p class="lede">A small video player with no dependencies. Add <code class="code-chip">data-player</code> to a video tag and paste one snippet. The snippet embeds the styles and loads the script. It builds its own controls, captions, speed, picture in picture and fullscreen.</p>
 
-    <section class="demo mt-calc-20px-1vw" aria-label="Demo player">
-      <div class="player-shell p-calc-6px-4vw border-1 rounded-calc-14px-5vw bg-surface-2 shadow-shadow">
+    <section class="demo" aria-label="Demo player">
+      <div class="player-shell">
         <video data-player poster="./demo-poster.png" preload="metadata" aria-label="Demo clip of the vanilla video player">
           <source src="./demo.mp4" type="video/mp4">
           <track kind="captions" src="./demo.vtt" srclang="en" label="English" default>
-          Your browser cannot play this video. <a href="./demo.mp4" class="focus-visible-outline-3 focus-visible-outline-offset-1">Download the demo clip</a>.
+          Your browser cannot play this video. <a href="./demo.mp4" class="demo-download">Download the demo clip</a>.
         </video>
       </div>
-      <div class="preview-options flex flex-wrap items-center gap-8px m-calc-8px-3vw-0-0" role="group" aria-labelledby="preview-label">
-        <span id="preview-label" class="color-muted-12 text-13px weight-650-9">Preview</span>
-        <button type="button" class="inline-flex items-center justify-center min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 aria-pressed-true-border-color-accent aria-pressed-true-bg-surface-2 aria-pressed-true-color-accent active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1" data-size="default" aria-pressed="true">Default</button>
-        <button type="button" class="inline-flex items-center justify-center min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 aria-pressed-true-border-color-accent aria-pressed-true-bg-surface-2 aria-pressed-true-color-accent active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1" data-size="box" aria-pressed="false">240 × 150</button>
-        <button type="button" class="inline-flex items-center justify-center min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 aria-pressed-true-border-color-accent aria-pressed-true-bg-surface-2 aria-pressed-true-color-accent active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1" data-size="cover" aria-pressed="false">Full page cover</button>
-        <button type="button" class="inline-flex items-center justify-center min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 aria-pressed-true-border-color-accent aria-pressed-true-bg-surface-2 aria-pressed-true-color-accent active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1" data-size="background" aria-pressed="false">Background video</button>
-        <button type="button" class="inline-flex items-center justify-center min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 aria-pressed-true-border-color-accent aria-pressed-true-bg-surface-2 aria-pressed-true-color-accent active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1" data-size="glass" aria-pressed="false">Glass on bright</button>
+      <div class="preview-options" role="group" aria-labelledby="preview-label">
+        <span id="preview-label" class="option-label">Preview</span>
+        <button type="button" class="option-button" data-size="default" aria-pressed="true">Default</button>
+        <button type="button" class="option-button" data-size="box" aria-pressed="false">240 × 150</button>
+        <button type="button" class="option-button" data-size="cover" aria-pressed="false">Full page cover</button>
+        <button type="button" class="option-button" data-size="background" aria-pressed="false">Background video</button>
+        <button type="button" class="option-button" data-size="glass" aria-pressed="false">Glass on bright</button>
       </div>
-      <div class="theme-options flex flex-wrap items-center gap-8px m-calc-8px-3vw-0-0" role="group" aria-labelledby="theme-label">
-        <span id="theme-label" class="color-muted-12 text-13px weight-650-9">Theme</span>
-        <button type="button" class="inline-flex items-center justify-center min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 aria-pressed-true-border-color-accent aria-pressed-true-bg-surface-2 aria-pressed-true-color-accent active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1" data-theme="default" aria-pressed="true">Default</button>
-        <button type="button" class="inline-flex items-center justify-center min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 aria-pressed-true-border-color-accent aria-pressed-true-bg-surface-2 aria-pressed-true-color-accent active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1" data-theme="classic" aria-pressed="false">Classic</button>
-        <button type="button" class="inline-flex items-center justify-center min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 aria-pressed-true-border-color-accent aria-pressed-true-bg-surface-2 aria-pressed-true-color-accent active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1" data-theme="neon" aria-pressed="false">Neon</button>
-        <button type="button" class="inline-flex items-center justify-center min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 aria-pressed-true-border-color-accent aria-pressed-true-bg-surface-2 aria-pressed-true-color-accent active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1" data-theme="paper" aria-pressed="false">Paper</button>
-        <button type="button" class="inline-flex items-center justify-center min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 aria-pressed-true-border-color-accent aria-pressed-true-bg-surface-2 aria-pressed-true-color-accent active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1" data-theme="glass" aria-pressed="false">Liquid glass</button>
+      <div class="theme-options" role="group" aria-labelledby="theme-label">
+        <span id="theme-label" class="option-label">Theme</span>
+        <button type="button" class="option-button" data-theme="default" aria-pressed="true">Default</button>
+        <button type="button" class="option-button" data-theme="classic" aria-pressed="false">Classic</button>
+        <button type="button" class="option-button" data-theme="neon" aria-pressed="false">Neon</button>
+        <button type="button" class="option-button" data-theme="paper" aria-pressed="false">Paper</button>
+        <button type="button" class="option-button" data-theme="glass" aria-pressed="false">Liquid glass</button>
       </div>
-      <div class="preview-fields flex flex-wrap items-center gap-8px-16px m-calc-8px-3vw-0-0">
-        <div class="flex items-center gap-8px">
-          <label for="preview-width" class="color-muted-12 text-13px weight-650-9">Width</label>
-          <input id="preview-width" type="text" size="8" placeholder="auto" autocomplete="off" spellcheck="false" class="p-10px-14px border-1 rounded-8px bg-surface-2 text-text font-inherit text-16px-2 min-h-44px placeholder-color-muted placeholder-opacity-0-82 focus-visible-outline-3 focus-visible-outline-offset-1">
+      <div class="preview-fields">
+        <div class="preview-field">
+          <label for="preview-width" class="option-label">Width</label>
+          <input id="preview-width" type="text" size="8" placeholder="auto" autocomplete="off" spellcheck="false" class="field-input">
         </div>
-        <div class="flex items-center gap-8px">
-          <label for="preview-height" class="color-muted-12 text-13px weight-650-9">Height</label>
-          <input id="preview-height" type="text" size="8" placeholder="auto" autocomplete="off" spellcheck="false" class="p-10px-14px border-1 rounded-8px bg-surface-2 text-text font-inherit text-16px-2 min-h-44px placeholder-color-muted placeholder-opacity-0-82 focus-visible-outline-3 focus-visible-outline-offset-1">
+        <div class="preview-field">
+          <label for="preview-height" class="option-label">Height</label>
+          <input id="preview-height" type="text" size="8" placeholder="auto" autocomplete="off" spellcheck="false" class="field-input">
         </div>
       </div>
-      <p class="note m-calc-8px-3vw-0-0 color-muted-12 text-max-12px-calc-10-5px-25vw leading-7">A 6-second demo clip with English captions. Use the controls, or tap the picture and try the keys below.</p>
+      <p class="note">A 6-second demo clip with English captions. Use the controls, or tap the picture and try the keys below.</p>
     </section>
 
-    <section class="use mt-calc-20px-1vw" aria-labelledby="use-title">
-      <div class="flex items-center justify-space-between gap-8px m-0-0-calc-8px-3vw">
-        <h2 id="use-title" class="m-0 text-max-15px-calc-13px-35vw font-bold tracking-01em">Use it</h2>
-        <button type="button" id="copy-snippet" class="inline-flex items-center justify-center flex-none min-h-44px p-0-12px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent transition-border-color-0-15s-ease-background-c615 hover-border-color-border-strong hover-color-text-3 active-transform-scale-0-95 focus-visible-outline-3 focus-visible-outline-offset-1">Copy snippet</button>
+    <section class="use" aria-labelledby="use-title">
+      <div class="use-head">
+        <h2 id="use-title" class="section-title">Use it</h2>
+        <button type="button" id="copy-snippet" class="copy-button">Copy snippet</button>
       </div>
       <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
-      <pre class="use-pre m-0 p-calc-11px-5vw-calc-12px-5vw border-1 rounded-5 bg-surface-2 text-text overflow-x-auto text-max-12px-calc-10-5px-25vw leading-9"><code id="use-snippet" class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em">&lt;link rel="stylesheet" href="https://css.jao.life/player.css"&gt;
+      <pre class="use-pre"><code id="use-snippet" class="snippet-code">&lt;link rel="stylesheet" href="https://css.jao.life/player.css"&gt;
 &lt;script src="https://video.jao.life/player.js" defer&gt;&lt;/script&gt;
 
 &lt;video data-player src="clip.mp4" poster="poster.jpg" playsinline&gt;
   &lt;track kind="captions" src="captions.vtt" srclang="en" label="English" default&gt;
 &lt;/video&gt;</code></pre>
-      <p class="note m-calc-8px-3vw-0-0 color-muted-12 text-max-12px-calc-10-5px-25vw leading-7">Add <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">css.jao.life</code> to your content security policy for styles and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">video.jao.life</code> for scripts. Pick a Preview option, type a width and height, or pick a Theme to see the change and copy the matching snippet, or tap Copy snippet to copy all of it. The snippet links the player style sheet at <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">https://css.jao.life/player.css</code>. <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-width</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-height</code> take CSS lengths such as <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">100vw</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">100vh</code> for a full page cover. A set height fills the box and crops the picture. <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-background</code> makes the video a full page background behind the page content, looping muted with no controls. The player needs no other request and sets no cookies.</p>
+      <p class="note">Add <code class="code-chip">css.jao.life</code> to your content security policy for styles and <code class="code-chip">video.jao.life</code> for scripts. Pick a Preview option, type a width and height, or pick a Theme to see the change and copy the matching snippet, or tap Copy snippet to copy all of it. The snippet links the player style sheet at <code class="code-chip">https://css.jao.life/player.css</code>. <code class="code-chip">data-width</code> and <code class="code-chip">data-height</code> take CSS lengths such as <code class="code-chip">100vw</code> and <code class="code-chip">100vh</code> for a full page cover. A set height fills the box and crops the picture. <code class="code-chip">data-background</code> makes the video a full page background behind the page content, looping muted with no controls. The player needs no other request and sets no cookies.</p>
     </section>
 
-    <section class="features mt-calc-20px-1vw" aria-labelledby="features-title">
-      <h2 id="features-title" class="m-0-0-calc-8px-3vw text-max-15px-calc-13px-35vw font-bold tracking-01em">What it does</h2>
-      <ul class="list m-0 pl-1-2em text-text text-max-13px-calc-11-5px-3vw leading-9">
+    <section class="features" aria-labelledby="features-title">
+      <h2 id="features-title" class="section-title">What it does</h2>
+      <ul class="feature-list">
         <li>Play and pause, with a big play button over the poster.</li>
-        <li class="mt-4px">Timeline with drag to seek, a buffered bar and keyboard steps.</li>
-        <li class="mt-4px">Current time and length, mute and a volume slider.</li>
-        <li class="mt-4px">Captions button when the video has a captions or subtitles track.</li>
-        <li class="mt-4px">Playback speed: 0.5×, 1×, 1.25×, 1.5× and 2×.</li>
-        <li class="mt-4px">Picture in picture and fullscreen, when the browser has them.</li>
-        <li class="mt-4px">Width and height from <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-width</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-height</code>, or the plain <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">width</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">height</code> attributes. A set height fills the box and crops the picture, for a full page cover.</li>
-        <li class="mt-4px">Background video from <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-background</code>: it fills the page behind the content, loops muted and hides the controls.</li>
-        <li class="mt-4px">Themes from <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">data-theme</code>: <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">classic</code>, <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">neon</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">paper</code>.</li>
-        <li class="mt-4px">Script API: <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">VideoPlayer.attach(video)</code>, <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">VideoPlayer.scan()</code> and <code class="font-ui-monospace-sfmono-regular-menlo-ae0b text-92em p-1px-5px border-1 rounded-5px bg-surface-2 text-text">VideoPlayer.detach(video)</code> for videos added later.</li>
+        <li>Timeline with drag to seek, a buffered bar and keyboard steps.</li>
+        <li>Current time and length, mute and a volume slider.</li>
+        <li>Captions button when the video has a captions or subtitles track.</li>
+        <li>Playback speed: 0.5×, 1×, 1.25×, 1.5× and 2×.</li>
+        <li>Picture in picture and fullscreen, when the browser has them.</li>
+        <li>Width and height from <code class="code-chip">data-width</code> and <code class="code-chip">data-height</code>, or the plain <code class="code-chip">width</code> and <code class="code-chip">height</code> attributes. A set height fills the box and crops the picture, for a full page cover.</li>
+        <li>Background video from <code class="code-chip">data-background</code>: it fills the page behind the content, loops muted and hides the controls.</li>
+        <li>Themes from <code class="code-chip">data-theme</code>: <code class="code-chip">classic</code>, <code class="code-chip">neon</code> and <code class="code-chip">paper</code>.</li>
+        <li>Script API: <code class="code-chip">VideoPlayer.attach(video)</code>, <code class="code-chip">VideoPlayer.scan()</code> and <code class="code-chip">VideoPlayer.detach(video)</code> for videos added later.</li>
       </ul>
     </section>
 
-    <section class="keys mt-calc-20px-1vw" aria-labelledby="keys-title">
-      <h2 id="keys-title" class="m-0-0-calc-8px-3vw text-max-15px-calc-13px-35vw font-bold tracking-01em">Keyboard</h2>
-      <ul class="key-list list-none m-0 p-close grid grid-template-columns-repeat-2-minmax-0-1fr gap-8px-16px color-muted-12 text-max-12px-calc-11px-25vw leading-7">
-        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">Space</kbd> or <kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">K</kbd> play or pause</li>
-        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">←</kbd> <kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">→</kbd> back or forward 5 seconds</li>
-        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">Shift</kbd> + <kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">←</kbd> <kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">→</kbd> back or forward 10 seconds</li>
-        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">↑</kbd> <kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">↓</kbd> volume up or down</li>
-        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">M</kbd> mute or unmute</li>
-        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">F</kbd> fullscreen</li>
-        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">C</kbd> captions on, next track, or off</li>
-        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">P</kbd> picture in picture</li>
-        <li><kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">0</kbd>–<kbd class="display-1 min-w-1-5em p-2px-6px border-1 border-bottom-width-2px rounded-6px bg-surface-2 text-text font-ui-monospace-sfmono-regular-menlo-ae0b text-max-12px-92em font-semibold leading-11 text-center">9</kbd> jump to 0%–90% of the video</li>
+    <section class="keys" aria-labelledby="keys-title">
+      <h2 id="keys-title" class="section-title">Keyboard</h2>
+      <ul class="key-list">
+        <li><kbd class="key-chip">Space</kbd> or <kbd class="key-chip">K</kbd> play or pause</li>
+        <li><kbd class="key-chip">←</kbd> <kbd class="key-chip">→</kbd> back or forward 5 seconds</li>
+        <li><kbd class="key-chip">Shift</kbd> + <kbd class="key-chip">←</kbd> <kbd class="key-chip">→</kbd> back or forward 10 seconds</li>
+        <li><kbd class="key-chip">↑</kbd> <kbd class="key-chip">↓</kbd> volume up or down</li>
+        <li><kbd class="key-chip">M</kbd> mute or unmute</li>
+        <li><kbd class="key-chip">F</kbd> fullscreen</li>
+        <li><kbd class="key-chip">C</kbd> captions on, next track, or off</li>
+        <li><kbd class="key-chip">P</kbd> picture in picture</li>
+        <li><kbd class="key-chip">0</kbd>–<kbd class="key-chip">9</kbd> jump to 0%–90% of the video</li>
       </ul>
     </section>
 
-    <noscript><p class="note m-calc-8px-3vw-0-0 color-muted-12 text-max-12px-calc-10-5px-25vw leading-7">JavaScript is off. The video plays with the browser's own controls.</p></noscript>
+    <noscript><p class="note">JavaScript is off. The video plays with the browser's own controls.</p></noscript>
   </main>
 
-  <button type="button" id="cover-close" class="inline-flex items-center justify-center min-h-44px p-10px-14px border-1 rounded-8px bg-surface-2 text-text font-inherit text-13px weight-650-9 cursor-pointer tap-transparent focus-visible-outline-3 focus-visible-outline-offset-1 hidden-display-none" hidden>Close full page preview</button>
+  <button type="button" id="cover-close" class="cover-close" hidden>Close full page preview</button>
 
   <footer class="site-foot">
     <p>About this site: the player runs in this browser with no dependencies and no build step. This site is a work in progress. No cookies, no accounts, no tracking. Your theme choice is saved in this browser only.</p>
