@@ -128,8 +128,8 @@ The demo page also lets other scripts control the player. These commands are a s
 ## What this site is
 
 The demo page is `index.html`, with `player.js`, `demo.js`, `sw.js`, `register.js`, and `manifest.webmanifest`.
-Its page styles come from [css.jao.life/kernel.css](https://css.jao.life/kernel.css) and [css.jao.life/player.css](https://css.jao.life/player.css), with the demo page styles in `.page-video`. The player files themselves do not use `kernel.css`.
-A service worker keeps the page, the player files, the shared style sheet, and the shared helper script in the browser, so the page opens with no network.
+Its page styles come from [css.jao.life/kernel.css](https://css.jao.life/kernel.css), [css.jao.life/video.css](https://css.jao.life/video.css), and [css.jao.life/player.css](https://css.jao.life/player.css). The player files themselves do not use `kernel.css` or `video.css`.
+A service worker keeps the page, the player files, the shared style sheets, and the shared helper script in the browser, so the page opens with no network.
 There is no build step, no ready-made code packages, no cookies, no tracking, and no API keys.
 
 The tab icon, home-screen icons, and share card are in the `media` repo at `media.jao.life/video/`.
@@ -155,11 +155,11 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the picture that 
 - `player.js` — the player tool.
 - `demo.js` — the preview options, Background video, Theme buttons, and Width and Height inputs on the demo page. They change the demo player and update the usage sample. It reads `https://css.jao.life/player.css`, puts the styles inside the sample, and connects the **Copy snippet** button.
 - `register.js` — starts the service worker.
-- `sw.js` — keeps the page, the player files, the shared style sheets, and `site.js` for offline use. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `video-v23`. Change that name when the page changes in a way the old copy must not keep. The service worker asks the network for a new copy of each page file every time (`cache: "no-cache"`), so a returning browser checks for new copies instead of keeping the 10-minute saved copy from GitHub Pages. The demo page loads the player files with a version number (`?v=1.3.5`) for the same reason.
+- `sw.js` — keeps the page, the player files, the shared style sheets, and `site.js` for offline use. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `video-v24`. Change that name when the page changes in a way the old copy must not keep. The service worker asks the network for a new copy of each page file every time (`cache: "no-cache"`), so a returning browser checks for new copies instead of keeping the 10-minute saved copy from GitHub Pages. The demo page loads the player files with a version number (`?v=1.3.5`) for the same reason.
 - `manifest.webmanifest` — the web manifest. It gives the site its name, colours, and icons for the home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster picture (a PNG image file), and its captions.
 - `404.html` — the shared not-found page, from the `css` repo.
 - `CNAME` — the file that holds the site's web address for GitHub Pages.
 
-The player style sheet `player.css` lives in the `css` repo at `css.jao.life/player.css`.
+The page style sheet `video.css` and the player style sheet `player.css` live in the `css` repo at `css.jao.life/video.css` and `css.jao.life/player.css`.
 The site has no build step and no ready-made code packages.
