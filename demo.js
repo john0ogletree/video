@@ -5,11 +5,11 @@
 (() => {
   "use strict";
 
-  const SCRIPT = '<script src="https://video.jao.life/player.js" defer><\/script>';
+  const SCRIPT = '<script src="https://john0ogletree.github.io/video/player.js" defer><\/script>';
 
   // Link player.css so the snippet stays short and the style sheet is cached.
   function base() {
-    const style = '<link rel="stylesheet" href="https://css.jao.life/player.css">\n';
+    const style = '<link rel="stylesheet" href="https://john0ogletree.github.io/css/player.css">\n';
     return style + SCRIPT + "\n\n";
   }
 

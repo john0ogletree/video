@@ -3,35 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src https://css.jao.life; script-src 'self' https://js.jao.life; worker-src 'self'; manifest-src 'self'; img-src https://icon.jao.life 'self' data: https://media.jao.life; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0b0d0c" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f3f6f0" media="(prefers-color-scheme: light)">
   <meta name="description" content="A small vanilla video player with no dependencies. Custom controls, captions, speed, picture in picture and fullscreen from one script tag and a data attribute.">
   <title>Video — vanilla player</title>
-  <link rel="canonical" href="https://video.jao.life/">
+  <link rel="canonical" href="https://john0ogletree.github.io/video/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="video.jao.life">
   <meta property="og:title" content="Video — vanilla player">
   <meta property="og:description" content="A small vanilla video player with no dependencies. Custom controls, captions, speed, picture in picture and fullscreen from one script tag and a data attribute.">
-  <meta property="og:url" content="https://video.jao.life/">
-  <meta property="og:image" content="https://media.jao.life/video/og.png">
+  <meta property="og:url" content="https://john0ogletree.github.io/video/">
+  <meta property="og:image" content="https://john0ogletree.github.io/media/video/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Video — a vanilla video player utility">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Video — vanilla player">
   <meta name="twitter:description" content="A small vanilla video player with no dependencies. Custom controls, captions, speed, picture in picture and fullscreen from one script tag and a data attribute.">
-  <meta name="twitter:image" content="https://media.jao.life/video/og.png">
+  <meta name="twitter:image" content="https://john0ogletree.github.io/media/video/og.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="apple-touch-icon" href="https://icon.jao.life/video/apple-touch-icon.png">
-  <link rel="icon" href="https://icon.jao.life/video/favicon.ico" sizes="32x32">
-  <link rel="icon" type="image/svg+xml" href="https://icon.jao.life/video/favicon.svg" sizes="any">
-  <link rel="stylesheet" href="https://css.jao.life/kernel.css">
-  <link rel="stylesheet" href="https://css.jao.life/video.css">
-  <script src="https://js.jao.life/site.js?v=1"></script>
-  <link rel="stylesheet" href="https://css.jao.life/player.css">
+  <link rel="apple-touch-icon" href="https://john0ogletree.github.io/icon/video/apple-touch-icon.png">
+  <link rel="icon" href="https://john0ogletree.github.io/icon/video/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="https://john0ogletree.github.io/icon/video/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="https://john0ogletree.github.io/css/kernel.css">
+  <link rel="stylesheet" href="https://john0ogletree.github.io/css/video.css">
+  <script src="https://john0ogletree.github.io/js/site.js?v=1"></script>
+  <link rel="stylesheet" href="https://john0ogletree.github.io/css/player.css">
 </head>
 <body class="page-video">
   <main class="video-app">
@@ -93,13 +93,13 @@
         <button type="button" id="copy-snippet" class="copy-button">Copy snippet</button>
       </div>
       <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
-      <pre class="use-pre"><code id="use-snippet" class="snippet-code">&lt;link rel="stylesheet" href="https://css.jao.life/player.css"&gt;
-&lt;script src="https://video.jao.life/player.js" defer&gt;&lt;/script&gt;
+      <pre class="use-pre"><code id="use-snippet" class="snippet-code">&lt;link rel="stylesheet" href="https://john0ogletree.github.io/css/player.css"&gt;
+&lt;script src="https://john0ogletree.github.io/video/player.js" defer&gt;&lt;/script&gt;
 
 &lt;video data-player src="clip.mp4" poster="poster.jpg" playsinline&gt;
   &lt;track kind="captions" src="captions.vtt" srclang="en" label="English" default&gt;
 &lt;/video&gt;</code></pre>
-      <p class="note">Add <code class="code-chip">css.jao.life</code> to your content security policy for styles and <code class="code-chip">video.jao.life</code> for scripts. Pick a Preview option, type a width and height, or pick a Theme to see the change and copy the matching snippet, or tap Copy snippet to copy all of it. The snippet links the player style sheet at <code class="code-chip">https://css.jao.life/player.css</code>. <code class="code-chip">data-width</code> and <code class="code-chip">data-height</code> take CSS lengths such as <code class="code-chip">100vw</code> and <code class="code-chip">100vh</code> for a full page cover. A set height fills the box and crops the picture. <code class="code-chip">data-background</code> makes the video a full page background behind the page content, looping muted with no controls. The player needs no other request and sets no cookies.</p>
+      <p class="note">Add <code class="code-chip">john0ogletree.github.io/css</code> to your content security policy for styles and <code class="code-chip">john0ogletree.github.io/video</code> for scripts. Pick a Preview option, type a width and height, or pick a Theme to see the change and copy the matching snippet, or tap Copy snippet to copy all of it. The snippet links the player style sheet at <code class="code-chip">https://john0ogletree.github.io/css/player.css</code>. <code class="code-chip">data-width</code> and <code class="code-chip">data-height</code> take CSS lengths such as <code class="code-chip">100vw</code> and <code class="code-chip">100vh</code> for a full page cover. A set height fills the box and crops the picture. <code class="code-chip">data-background</code> makes the video a full page background behind the page content, looping muted with no controls. The player needs no other request and sets no cookies.</p>
     </section>
 
     <section class="features" aria-labelledby="features-title">
@@ -142,7 +142,7 @@
     <p>About this site: the player runs in this browser with no dependencies and no build step. This site is a work in progress. No cookies, no accounts, no tracking. Your theme choice is saved in this browser only.</p>
     <p>Updated December 22, 2026.</p>
     <div class="foot-actions"><button type="button" class="site-btn" data-share><span class="action-label">Share this page</span></button></div>
-    <nav class="foot-links" aria-label="Site links"><a href="https://jao.life/">jao.life</a> <a href="https://updates.jao.life/">Updates</a> <a href="https://privacy.jao.life/">Privacy policy</a></nav>
+    <nav class="foot-links" aria-label="Site links"><a href="https://john0ogletree.github.io/Link-in-bio/">jao.life</a> <a href="https://john0ogletree.github.io/updates/">Updates</a> <a href="https://john0ogletree.github.io/privacy/">Privacy policy</a></nav>
   </footer>
 
   <script src="./player.js?v=1.3.5" defer></script>

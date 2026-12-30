@@ -1,6 +1,6 @@
-# video.jao.life
+# john0ogletree.github.io/video
 
-A small video player tool at [video.jao.life](https://video.jao.life).
+A small video player tool at [john0ogletree.github.io/video](https://john0ogletree.github.io/video).
 
 ## In plain words
 
@@ -33,18 +33,18 @@ The site also has a demo page (a sample page) that shows the player at work.
 Add the style sheet and the script to a page, then put `data-player` on any video:
 
 ```html
-<link rel="stylesheet" href="https://css.jao.life/player.css">
-<script src="https://video.jao.life/player.js" defer></script>
+<link rel="stylesheet" href="https://john0ogletree.github.io/css/player.css">
+<script src="https://john0ogletree.github.io/video/player.js" defer></script>
 
 <video data-player src="clip.mp4" poster="poster.jpg" playsinline>
   <track kind="captions" src="captions.vtt" srclang="en" label="English" default>
 </video>
 ```
 
-Allow `css.jao.life` in the page's content security policy for styles and `video.jao.life` for scripts. The content security policy is a safety rule that says which sites a page may load files from.
+Allow `john0ogletree.github.io/css` in the page's content security policy for styles and `john0ogletree.github.io/video` for scripts. The content security policy is a safety rule that says which sites a page may load files from.
 The player makes no other request and sets no cookies.
 
-The short code sample on the demo page links the style sheet at `https://css.jao.life/player.css`. The **Copy snippet** button next to the sample copies the whole sample.
+The short code sample on the demo page links the style sheet at `https://john0ogletree.github.io/css/player.css`. The **Copy snippet** button next to the sample copies the whole sample.
 
 ## Set the size
 
@@ -110,7 +110,7 @@ The script finds every `video[data-player]` on the page, wraps it, and builds th
 - Themes from `data-theme`: `classic`, `neon`, `paper`, and `glass`.
 - The shape (aspect ratio) follows the video once its size is known, so the layout does not jump. A set `data-height` keeps the box size instead, and the picture is cropped to fill it (`object-fit: cover`).
 
-The styles in `player.css`, served from `css.jao.life/player.css`, are self-contained under `.vp` and do not need the shared style sheet.
+The styles in `player.css`, served from `john0ogletree.github.io/css/player.css`, are self-contained under `.vp` and do not need the shared style sheet.
 Like the shared `kernel.css`, it is built from component class names: `.vp` holds the settings and themes, and `.vp-*` classes such as `.vp-controls`, `.vp-button`, or `.vp-time` style the parts that `player.js` builds.
 There are no utility classes or colon-prefixed variant classes. Hover and screen-size changes use normal `:hover` and `@media` rules.
 The rules stay unlayered (outside style layers), so a page's own CSS does not override the player. Text stays at 12 px or larger, and sizes scale smoothly with the player.
@@ -127,26 +127,26 @@ The demo page also lets other scripts control the player. These commands are a s
 ## What this site is
 
 The demo page is `index.html`, with `player.js`, `demo.js`, `sw.js`, `register.js`, and `manifest.webmanifest`.
-Its page styles come from [css.jao.life/kernel.css](https://css.jao.life/kernel.css), [css.jao.life/video.css](https://css.jao.life/video.css), and [css.jao.life/player.css](https://css.jao.life/player.css). The player files themselves do not use `kernel.css` or `video.css`.
+Its page styles come from [john0ogletree.github.io/css/kernel.css](https://john0ogletree.github.io/css/kernel.css), [john0ogletree.github.io/css/video.css](https://john0ogletree.github.io/css/video.css), and [john0ogletree.github.io/css/player.css](https://john0ogletree.github.io/css/player.css). The player files themselves do not use `kernel.css` or `video.css`.
 A service worker keeps the page, the player files, the shared style sheets, and the shared helper script in the browser, so the page opens with no network.
 There is no build step, no ready-made code packages, no cookies, no tracking, and no API keys.
 
-The tab icon and home-screen icons are in the `icon` repo at `icon.jao.life/video/`. The share card is in the `media` repo at `media.jao.life/video/`.
+The tab icon and home-screen icons are in the `icon` repo at `john0ogletree.github.io/icon/video/`. The share card is in the `media` repo at `john0ogletree.github.io/media/video/`.
 The tab icon and home-screen icons show the J ring around a film strip with a play triangle. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white. The share card shows the mark in a white tile next to the page title.
 
 The demo clip `demo.mp4` is 6 seconds long, 960 × 540, with captions in `demo.vtt` and the poster in `demo-poster.png`.
 
-The footer has an About this site note, an Updated date, a **Share this page** button, and links to `jao.life`, the Updates page at `updates.jao.life`, and the privacy policy at `privacy.jao.life`.
+The footer has an About this site note, an Updated date, a **Share this page** button, and links to `jao.life`, the Updates page at `john0ogletree.github.io/updates`, and the privacy policy at `john0ogletree.github.io/privacy`.
 The Share button uses the browser share sheet when there is one and copies the link otherwise.
-The **Auto**, **Light**, and **Dark** theme buttons come from the shared helper script `https://js.jao.life/site.js?v=1`. The page allows `https://js.jao.life` in `script-src`.
+The **Auto**, **Light**, and **Dark** theme buttons come from the shared helper script `https://john0ogletree.github.io/js/site.js?v=1`. The page allows `https://john0ogletree.github.io/js` in `script-src`.
 The choice is stored in this browser only, in local storage under `jao-theme`, and is never sent anywhere. With no script, the page follows the device theme.
 `404.html` is the shared not-found page.
 
 ## Share card
 
-<img src="https://media.jao.life/video/og.png" width="520" alt="The share card for the page">
+<img src="https://john0ogletree.github.io/media/video/og.png" width="520" alt="The share card for the page">
 
-This is `video/og.png` in the `media` repo, 1200 × 630. It is the picture that other sites show when a link to video.jao.life is shared.
+This is `video/og.png` in the `media` repo, 1200 × 630. It is the picture that other sites show when a link to john0ogletree.github.io/video is shared.
 
 ## Files
 
@@ -154,11 +154,10 @@ This is `video/og.png` in the `media` repo, 1200 × 630. It is the picture that 
 - `player.js` — the player tool.
 - `demo.js` — the preview options, Background video, Theme buttons, and Width and Height inputs on the demo page. They change the demo player and update the usage sample. It connects the **Copy snippet** button.
 - `register.js` — starts the service worker.
-- `sw.js` — keeps the page, the player files, the shared style sheets, and `site.js` for offline use. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `video-v28`. Change that name when the page changes in a way the old copy must not keep. The service worker asks the network for a new copy of each page file every time (`cache: "no-cache"`), so a returning browser checks for new copies instead of keeping the 10-minute saved copy from GitHub Pages. The demo page loads the player files with a version number (`?v=1.3.5`) for the same reason.
+- `sw.js` — keeps the page, the player files, the shared style sheets, and `site.js` for offline use. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `video-v29`. Change that name when the page changes in a way the old copy must not keep. The service worker asks the network for a new copy of each page file every time (`cache: "no-cache"`), so a returning browser checks for new copies instead of keeping the 10-minute saved copy from GitHub Pages. The demo page loads the player files with a version number (`?v=1.3.5`) for the same reason.
 - `manifest.webmanifest` — the web manifest. It gives the site its name, colours, and icons for the home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster picture (a PNG image file), and its captions.
 - `404.html` — the shared not-found page, from the `css` repo.
-- `CNAME` — the file that holds the site's web address for GitHub Pages.
 
-The page style sheet `video.css` and the player style sheet `player.css` live in the `css` repo at `css.jao.life/video.css` and `css.jao.life/player.css`.
+The page style sheet `video.css` and the player style sheet `player.css` live in the `css` repo at `john0ogletree.github.io/css/video.css` and `john0ogletree.github.io/css/player.css`.
 The site has no build step and no ready-made code packages.
