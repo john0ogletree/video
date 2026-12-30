@@ -4,6 +4,10 @@ Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-30
 
+### 14:38 ET
+
+- Update the remaining jao.life labels and description text to use the GitHub Pages addresses, and bump the saved copy to `video-v30`.
+
 ### 13:51 ET
 
 - Move the page to `https://john0ogletree.github.io/video/`, remove the custom domain and CNAME file, update manifest links, and bump the saved copy to `video-v29`.
