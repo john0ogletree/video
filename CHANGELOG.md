@@ -2,6 +2,12 @@
 
 Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-31
+
+### 15:17 ET
+
+- Make the video page fill the screen width by dropping the 820 px width cap in `video.css`, update the README, and bump the cache to `video-v32`.
+
 ## 2026-12-30
 
 ### 16:31 ET

@@ -1,7 +1,7 @@
 // Keeps the Video page, its player files and its shared stylesheet so it opens
 // with no network. The demo clip follows the same rule.
 
-const CACHE = "video-v31";
+const CACHE = "video-v32";
 const CSS = "https://john0ogletree.github.io/css/kernel.css";
 const PAGE_CSS = "https://john0ogletree.github.io/css/video.css";
 const PLAYER_CSS = "https://john0ogletree.github.io/css/player.css";
