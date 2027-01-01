@@ -140,6 +140,7 @@ The footer has an About this site note, an Updated date, a **Share this page** b
 The Share button uses the browser share sheet when there is one and copies the link otherwise.
 The **Auto**, **Light**, and **Dark** theme buttons come from the shared helper script `https://john0ogletree.github.io/js/site.js?v=1`. The page allows `https://john0ogletree.github.io/js` in `script-src`.
 The choice is stored in this browser only, in local storage under `jao-theme`, and is never sent anywhere. With no script, the page follows the device theme.
+The page also loads the shared search box from `john0ogletree.github.io/search/search.embed.js`. The search box highlights matching words on the page and keeps nothing.
 `404.html` is the shared not-found page.
 
 ## Share card
@@ -154,7 +155,7 @@ This is `og.png` in the `video-og` repo, 1200 × 630. It is the picture that oth
 - `player.js` — the player tool.
 - `demo.js` — the preview options, Background video, Theme buttons, and Width and Height inputs on the demo page. They change the demo player and update the usage sample. It connects the **Copy snippet** button.
 - `register.js` — starts the service worker.
-- `sw.js` — keeps the page, the player files, the shared style sheets, and `site.js` for offline use. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `video-v32`. Change that name when the page changes in a way the old copy must not keep. The service worker asks the network for a new copy of each page file every time (`cache: "no-cache"`), so a returning browser checks for new copies instead of keeping the 10-minute saved copy from GitHub Pages. The demo page loads the player files with a version number (`?v=1.3.5`) for the same reason.
+- `sw.js` — keeps the page, the player files, the shared style sheets, and `site.js` for offline use. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `video-v33`. Change that name when the page changes in a way the old copy must not keep. The service worker asks the network for a new copy of each page file every time (`cache: "no-cache"`), so a returning browser checks for new copies instead of keeping the 10-minute saved copy from GitHub Pages. The demo page loads the player files with a version number (`?v=1.3.5`) for the same reason.
 - `manifest.webmanifest` — the web manifest. It gives the site its name, colours, and icons for the home screen.
 - `demo.mp4`, `demo-poster.png`, `demo.vtt` — the demo clip, its poster picture (a PNG image file), and its captions.
 - `404.html` — the shared not-found page, from the `css` repo.

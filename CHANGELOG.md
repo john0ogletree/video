@@ -2,6 +2,12 @@
 
 Notable changes to video.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2027-01-01
+
+### 17:30 ET
+
+- Add the shared search box from `search.embed.js`. It highlights matching words on the page. Bump the page cache to `video-v33`.
+
 ## 2026-12-31
 
 ### 15:17 ET
